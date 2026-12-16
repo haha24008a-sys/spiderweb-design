@@ -1,4 +1,5 @@
 // demo designs shared by library.html and the quote picker on index.html
+{ // block scope: keeps TYPES/D out of the global scope (pages read window.LIB)
 const TYPES = { cafe: 'Café', barber: 'Barber', salon: 'Hair salon', western: 'Western restaurant', japanese: 'Japanese restaurant', reno: 'Renovation' };
 const D = [
   ['48-5', 'cafe', 'Cosy café', 'Warm candlelit photos and a soft serif headline.'],
@@ -30,3 +31,4 @@ const LIVE = [
 ].map(([value, name, img, desc]) => ({ value, name, img, desc, t: 'live' }));
 D.forEach(d => { d.value = `${TYPES[d.t]} demo: ${d.name}`; d.img = `assets/library/${d.id}-t.webp`; });
 window.LIB = { TYPES, D, LIVE };
+}
