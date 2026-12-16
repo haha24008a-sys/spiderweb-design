@@ -20,7 +20,14 @@ if (CFG.supabaseUrl) {
 async function boot() {
   if (!sb) return render(SAMPLE, true);
   const { data: { session } } = await sb.auth.getSession();
-  if (!session) { $('#signin').hidden = false; return; }
+  const hashErr = new URLSearchParams(location.hash.slice(1)).get('error_description');
+  if (location.hash) history.replaceState(null, '', location.pathname); // drop tokens/errors from the address bar
+  if (!session) {
+    $('#signin').hidden = false;
+    // a used or expired email link lands here with an error instead of a session
+    if (hashErr) $('#mailErr').textContent = 'That sign-in link has expired or was already used. Send a new one below.';
+    return;
+  }
   $('#who').textContent = session.user.email; $('#out').hidden = false;
   const { data: ps, error } = await sb.from('projects').select('*').order('updated_at', { ascending: false }).limit(1);
   if (error || !ps?.length) {
