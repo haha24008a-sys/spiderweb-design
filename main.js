@@ -391,3 +391,19 @@ $('#aoGo').addEventListener('click', aoCalc);
 delete qf.dataset.plan; delete qf.dataset.addons; delete qf.dataset.estimate; // only fill the quote once the visitor touches pricing
 showPlan();
 })();
+
+// mailto does nothing on computers with no mail app: open Gmail compose there instead, and copy the address
+const toast = msg => {
+  let t = document.getElementById('toast');
+  if (!t) { t = document.createElement('p'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
+  t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 4000);
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="mailto:"]');
+  if (!a || !matchMedia('(pointer:fine)').matches) return;
+  e.preventDefault();
+  const u = new URL(a.href), to = decodeURIComponent(u.pathname), q = u.searchParams;
+  open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(q.get('subject') || '')}&body=${encodeURIComponent(q.get('body') || '')}`, '_blank', 'noopener');
+  navigator.clipboard?.writeText(to).catch(() => {});
+  toast(`Opening Gmail. Address copied: ${to}`);
+});

@@ -501,3 +501,5 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 .pc.m-ink .btn.solid,.pc.m-onyx .btn.solid{background:var(--ink);color:#111}
 .pc.m-onyx h3,.pc.m-onyx .amt{background:linear-gradient(135deg,#fbeec4,#c9a45c 60%,#f3dc9a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pc.m-onyx .amt span{-webkit-text-fill-color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:90px;z-index:80;transform:translate(-50%,8px);opacity:0;pointer-events:none;background:rgb(var(--fg));color:rgb(var(--bg));padding:10px 16px;border-radius:99px;font:500 13px var(--sans);white-space:nowrap;transition:opacity .2s,transform .2s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
