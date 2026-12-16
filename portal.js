@@ -70,7 +70,10 @@ $('#mailForm').addEventListener('submit', async e => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { err.textContent = 'Enter a valid email'; return; }
   err.textContent = '';
   const { error } = await sb.auth.signInWithOtp({ email: mail, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } });
-  err.textContent = error ? 'Couldn’t send the link. Try again in a minute.' : 'Check your inbox for the sign-in link.';
+  if (error) console.error('sign-in link', error.status, error.code, error.message);
+  err.textContent = !error ? 'Check your inbox for the sign-in link.'
+    : error.status === 429 ? 'Too many sign-in emails just now. Wait a minute, then try again.'
+    : `Couldn’t send the link: ${error.message}`;
 });
 $('#mail').addEventListener('input', () => $('#mailErr').textContent = '');
 $('#out').addEventListener('click', async () => { await sb?.auth.signOut(); location.reload(); });
