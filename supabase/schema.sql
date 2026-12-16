@@ -49,3 +49,9 @@ create policy "clients see own requests" on public.requests for select to authen
   using (exists (select 1 from public.projects p where p.id = project_id and lower(p.client_email) = lower(auth.jwt() ->> 'email')));
 create policy "clients add requests to own projects" on public.requests for insert to authenticated
   with check (created_by = auth.uid() and exists (select 1 from public.projects p where p.id = project_id and lower(p.client_email) = lower(auth.jwt() ->> 'email')));
+
+-- Newer Supabase projects don't give the browser roles table access by default.
+-- These grants open the doors; the row-level security policies above still decide which rows.
+grant insert on public.quotes to anon, authenticated;
+grant select on public.projects, public.invoices to authenticated;
+grant select, insert on public.requests to authenticated;
