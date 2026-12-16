@@ -95,6 +95,30 @@ function onScroll() {
   prog.style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight || 1)})`;
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+
+// "What happens next": pin the section and slide the cards sideways with vertical scroll
+const hz = $('#next');
+if (hz) {
+  const track = $('.hz-track', hz), view = $('.hz-view', hz);
+  let dist = 0, hzOn = false;
+  const size = () => {
+    hzOn = !reduce && innerWidth > 860;
+    hz.classList.toggle('flat', !hzOn);
+    track.style.transform = '';
+    dist = Math.max(0, track.scrollWidth - view.clientWidth + parseFloat(getComputedStyle(view).paddingLeft) * 2);
+    hz.style.height = hzOn ? `${innerHeight + dist}px` : '';
+    move();
+  };
+  const move = () => {
+    if (!hzOn) return;
+    const p = Math.min(1, Math.max(0, -hz.getBoundingClientRect().top / (hz.offsetHeight - innerHeight || 1)));
+    track.style.transform = `translateX(${-p * dist}px)`;
+    view.style.setProperty('--p', p);
+  };
+  addEventListener('scroll', move, { passive: true });
+  addEventListener('resize', size);
+  size();
+}
 addEventListener('resize', onScroll);
 onScroll();
 
