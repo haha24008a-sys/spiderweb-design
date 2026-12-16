@@ -384,3 +384,7 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 .chatdock.mini input,.chatdock.mini .cd-send,.chatdock.mini .cd-min,.chatdock.mini .sr{display:none}
 @media(max-width:600px){.chatdock{left:12px;right:80px;width:auto;transform:none;bottom:14px}.chatdock.mini{right:80px}.cd-panel{height:min(460px,64svh)}}
 .foot{padding-bottom:110px}
+
+/* design library button (Figma) */
+.lib-cta{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:40px;text-align:center}
+.lib-cta small{font:500 12px var(--mono);color:rgb(var(--mute))}
