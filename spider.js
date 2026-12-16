@@ -51,6 +51,29 @@ function textBox(el) {
   return rs[0]; // first line of the heading
 }
 let shot = null; // the heading currently being webbed
+const FLY = 0.09, GROW = 0.35; // web-shooter speed: line lands in 90 ms, web snaps open
+
+// browsers only allow sound after a tap, click or key press, so the first shots may be silent
+let AC = null;
+for (const ev of ['pointerdown', 'keydown', 'touchstart']) addEventListener(ev, () => {
+  try { AC = AC || new AudioContext(); AC.resume(); } catch (e) {}
+}, { passive: true });
+function thwip() {
+  if (!AC || AC.state !== 'running') return;
+  const t0 = AC.currentTime, len = 0.2;
+  const buf = AC.createBuffer(1, AC.sampleRate * len, AC.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const src = AC.createBufferSource(); src.buffer = buf;
+  const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 4;
+  bp.frequency.setValueAtTime(6000, t0); bp.frequency.exponentialRampToValueAtTime(700, t0 + 0.13);
+  const ng = AC.createGain(); ng.gain.setValueAtTime(0.0001, t0);
+  ng.gain.exponentialRampToValueAtTime(0.55, t0 + 0.006); ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+  src.connect(bp).connect(ng).connect(AC.destination); src.start(t0); src.stop(t0 + len);
+  const o = AC.createOscillator(); o.type = 'triangle';
+  o.frequency.setValueAtTime(2400, t0); o.frequency.exponentialRampToValueAtTime(260, t0 + 0.07);
+  const og = AC.createGain(); og.gain.setValueAtTime(0.12, t0); og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.08);
+  o.connect(og).connect(AC.destination); o.start(t0); o.stop(t0 + 0.09);
+}
 
 // ---------- hero corner web ----------
 const hero = document.getElementById('hero');
@@ -156,7 +179,7 @@ function tick(ms) {
   // heading webs: fire one when a heading comes into the upper part of the screen
   if (!shot) {
     const h = heads.find(o => { if (o.state) return false; const r = o.el.getBoundingClientRect(); return r.top < H * 0.6 && r.bottom > 40; });
-    if (h) { h.state = 1; h.t = t; shot = h; }
+    if (h) { h.state = 1; h.t = t; shot = h; thwip(); }
   }
 
   g.clearRect(0, 0, W, H);
@@ -174,12 +197,17 @@ function tick(ms) {
     const r = textBox(o.el);
     if (r.bottom < -60 || r.top > H + 60) continue;
     const cx = Math.min(W - 40, r.right + 26 * S), cy = r.top + 4;
-    const k = (t - o.t - 0.28) / 1.1;                    // web grows after the line lands
-    if (k > 0) web(cx, cy, 30 * S, 8, 5, 0.42, Math.min(1, k), 0.3);
+    const k = Math.min(1, (t - o.t - FLY) / GROW);       // web snaps open after the line lands
+    if (k > 0) web(cx, cy, 30 * S, 8, 5, 0.42, 1 - (1 - k) ** 3, 0.3);
     if (o === shot) {
-      const fl = Math.min(1, (t - o.t) / 0.28);
-      const a = 0.7 * Math.max(0, 1 - Math.max(0, (t - o.t - 1) / 0.6));
-      if (a > 0) line(sp.x, sp.y, sp.x + (cx - sp.x) * fl, sp.y + (cy - sp.y) * fl, a, 1.1);
+      const f = Math.min(1, (t - o.t) / FLY), fl = 1 - (1 - f) ** 3;
+      const a = 0.85 * Math.max(0, 1 - Math.max(0, (t - o.t - 0.35) / 0.4));
+      if (a > 0) line(sp.x, sp.y, sp.x + (cx - sp.x) * fl, sp.y + (cy - sp.y) * fl, a, f < 1 ? 2 : 1.1);
+      const sk = (t - o.t - FLY) / 0.22;                 // splat strands burst out on impact
+      if (sk > 0 && sk < 1) for (let i = 0; i < 7; i++) {
+        const ang = i / 7 * Math.PI * 2 + 0.4, r1 = 6 * S + sk * 34 * S, r0 = r1 * 0.45;
+        line(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0, cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1, 0.6 * (1 - sk), 1.2);
+      }
       if (fl >= 1 && o.state === 1) {
         o.state = 2;
         try { o.el.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(2px,-3px)' }, { transform: 'translate(0,0)' }], { duration: 420, easing: 'cubic-bezier(.3,1.6,.5,1)', composite: 'add' }); } catch (e) {}
@@ -187,7 +215,7 @@ function tick(ms) {
     }
   }
 
-  if (shot && t - shot.t > 1.6) { shot.state = 2; shot = null; } // done (even if it scrolled away)
+  if (shot && t - shot.t > 0.8) { shot.state = 2; shot = null; } // done (even if it scrolled away)
 
   // the thread and the spider
   line(AX, 0, tx, ty, 0.6, 1);
