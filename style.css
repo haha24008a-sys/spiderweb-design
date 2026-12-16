@@ -130,7 +130,9 @@ section{position:relative}
 .cell{background:rgb(var(--card));border-radius:calc(var(--rad)*4 + 4px);box-shadow:0 0 0 1px var(--line);height:190px;display:grid;place-items:center;position:relative;overflow:hidden}
 .cell small{position:absolute;left:14px;top:12px;font:500 11px var(--mono);color:rgb(var(--mute));letter-spacing:.04em}
 .cell .use{position:absolute;right:12px;bottom:10px;font-size:11px;color:rgb(var(--mute))}
-@media(max-width:900px){.lab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1180px){.lab{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:1179px){.lab{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.lab{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* 1 magnetic */
 .b-mag{transition:transform .35s var(--ease)}
 .b-mag .t{display:inline-block;transition:transform .35s var(--ease)}
@@ -167,6 +169,57 @@ section{position:relative}
 .b-rip{background:rgb(var(--acc));color:rgb(var(--on-acc))}
 .b-rip span.rp{position:absolute;border-radius:50%;background:rgb(255 255 255/.55);transform:translate(-50%,-50%) scale(0);animation:rip .7s ease-out forwards;pointer-events:none;width:200px;height:200px}
 @keyframes rip{to{transform:translate(-50%,-50%) scale(2);opacity:0}}
+/* 9 slide arrow */
+.b-arrow{background:rgb(var(--fg));color:rgb(var(--bg));gap:0}
+.b-arrow .ar{display:inline-block;width:0;opacity:0;transform:translateX(-10px);transition:width .35s var(--ease),opacity .25s,transform .35s var(--ease)}
+.b-arrow:hover .ar,.b-arrow.tap .ar{width:1.4em;opacity:1;transform:translateX(6px)}
+/* 10 underline draw */
+.b-line{padding:0;--h:32px;overflow:visible}
+.b-line::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:rgb(var(--acc));transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.b-line:hover::after,.b-line.tap::after{transform:scaleX(1);transform-origin:left}
+/* 11 glitch */
+.b-glitch{background:rgb(var(--fg));color:rgb(var(--bg));letter-spacing:.12em;font-family:var(--mono)}
+.b-glitch span{position:relative;display:inline-block}
+.b-glitch span::before,.b-glitch span::after{content:attr(data-t);position:absolute;inset:0;opacity:0}
+.b-glitch:hover span::before,.b-glitch.tap span::before{opacity:.85;color:#ff2d55;animation:gl1 .3s steps(2) infinite}
+.b-glitch:hover span::after,.b-glitch.tap span::after{opacity:.85;color:#00d4ff;animation:gl2 .3s steps(2) infinite}
+@keyframes gl1{0%{transform:translate(-3px,1px);clip-path:inset(0 0 55% 0)}50%{transform:translate(2px,-1px);clip-path:inset(45% 0 0 0)}100%{transform:translate(-1px,0);clip-path:inset(20% 0 35% 0)}}
+@keyframes gl2{0%{transform:translate(3px,-1px);clip-path:inset(50% 0 0 0)}50%{transform:translate(-2px,1px);clip-path:inset(0 0 60% 0)}100%{transform:translate(1px,0);clip-path:inset(30% 0 20% 0)}}
+/* 12 sliding doors */
+.b-doors{box-shadow:inset 0 0 0 1px rgb(var(--fg)/.6)}
+.b-doors::before,.b-doors::after{content:"";position:absolute;top:0;bottom:0;width:51%;background:rgb(var(--acc));z-index:-1;transition:transform .45s var(--ease)}
+.b-doors::before{left:0;transform:translateX(-101%)}.b-doors::after{right:0;transform:translateX(101%)}
+.b-doors:hover,.b-doors.tap{color:rgb(var(--on-acc))}
+.b-doors:hover::before,.b-doors:hover::after,.b-doors.tap::before,.b-doors.tap::after{transform:none}
+/* 13 confetti */
+.b-conf{background:rgb(var(--acc));color:rgb(var(--on-acc))}
+.cf{position:absolute;width:6px;height:10px;border-radius:2px;pointer-events:none;z-index:2}
+/* 14 hold to confirm */
+.b-hold{box-shadow:inset 0 0 0 1px rgb(var(--fg)/.6);user-select:none;-webkit-user-select:none;touch-action:none}
+.b-hold i{position:absolute;inset:0;background:rgb(var(--acc));transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);z-index:-1}
+.b-hold.holding i{transform:scaleX(1);transition:transform 1.2s linear}
+.b-hold.holding,.b-hold.done{color:rgb(var(--on-acc))}
+.b-hold.done i{transform:scaleX(1);background:#2f9e6e}
+/* 15 jelly */
+.b-jelly{background:rgb(var(--fg));color:rgb(var(--bg));border-radius:99px}
+.b-jelly.jel{animation:jelly .6s}
+@keyframes jelly{30%{transform:scale(1.25,.75)}40%{transform:scale(.75,1.25)}50%{transform:scale(1.15,.85)}65%{transform:scale(.95,1.05)}75%{transform:scale(1.05,.95)}}
+/* 16 load to success */
+.b-load{background:rgb(var(--acc));color:rgb(var(--on-acc));min-width:132px;justify-content:center}
+.b-load .sp,.b-load .ck{position:absolute;opacity:0;transition:opacity .2s}
+.b-load .lt{transition:opacity .2s}
+.b-load .sp{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+.b-load.ld .lt,.b-load.ok .lt{opacity:0}.b-load.ld .sp,.b-load.ok .ck{opacity:1}
+.b-load.ok{background:#2f9e6e;color:#fff}
+/* 17 3D flip */
+.b-flip{padding:0;background:none;overflow:visible;perspective:600px}
+.b-flip .fc{display:grid;transform-style:preserve-3d;transition:transform .6s var(--ease);border-radius:inherit}
+.b-flip .fc span{grid-area:1/1;height:var(--h);display:flex;align-items:center;justify-content:center;padding:0 22px;border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgb(var(--fg));color:rgb(var(--bg))}
+.b-flip .fc span+span{transform:rotateX(180deg);background:rgb(var(--acc));color:rgb(var(--on-acc))}
+.b-flip:hover .fc,.b-flip.tap .fc{transform:rotateX(180deg)}
+/* 18 copy */
+.b-copy{box-shadow:inset 0 0 0 1px rgb(var(--fg)/.6)}
+.b-copy.ok{background:#2f9e6e;color:#fff;box-shadow:none}
 
 /* ---------- concierge ---------- */
 .chat{background:rgb(var(--card));border-radius:calc(var(--rad)*4 + 6px);box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgb(0 0 0/.45);display:flex;flex-direction:column;height:min(560px,78svh)}
