@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=14">
 <style>
   .sp{padding:120px 0 80px}
   .sp .h2{max-width:16ch}
@@ -78,31 +78,11 @@
   <div class="vimg"><img id="vI" alt=""></div>
 </dialog>
 
+<script src="library-data.js?v=1"></script>
 <script>
-  const TYPES = { cafe: 'Café', barber: 'Barber', salon: 'Hair salon', western: 'Western restaurant', japanese: 'Japanese restaurant', reno: 'Renovation' };
-  const D = [
-    ['48-5', 'cafe', 'Cosy café', 'Warm candlelit photos and a soft serif headline.'],
-    ['76-5', 'cafe', 'Swiss modernist', 'Huge bold type, primary red and blue, no frills.'],
-    ['76-11', 'cafe', 'Botanical', 'Cream, greenery and a slow, elegant italic.'],
-    ['140-314', 'cafe', 'Retro counter', 'Sky blue and cream, like a 70s diner menu card.'],
-    ['140-318', 'cafe', 'After hours', 'Dark, moody and lit like a late-night bar.'],
-    ['152-2', 'cafe', 'Daybreak', 'Friendly mascot, bright green and a full homepage.'],
-    ['48-13', 'barber', 'Vintage poster', 'Sunburst lines and big red letterpress type.'],
-    ['76-3', 'barber', 'Art deco', 'Black and gold, for a premium grooming lounge.'],
-    ['76-9', 'barber', 'Industrial', 'Black and white photos with condensed, loud type.'],
-    ['48-11', 'salon', 'Editorial', 'Deep wine red and a fashion-magazine portrait.'],
-    ['76-23', 'salon', 'Pop zine', 'Neon gradients and sticker labels, made to be bold.'],
-    ['48-3', 'western', 'Burger diner', 'Food-first photo, chunky type and a scrolling ticker.'],
-    ['76-15', 'western', 'Steakhouse', 'Dark wood, fire and a gold script accent.'],
-    ['76-17', 'western', 'Farmhouse', 'Forest green and hand-drawn charm for a family table.'],
-    ['76-13', 'japanese', 'Woodblock', 'Night river scene inspired by Japanese prints.'],
-    ['76-25', 'japanese', 'Izakaya', 'Red lanterns, neon and vertical Japanese type.'],
-    ['48-7', 'reno', 'Blueprint', 'Electric blue with architect grid lines.'],
-    ['76-7', 'reno', 'Modern showroom', 'Warm wood interiors and a calm serif.'],
-    ['76-19', 'reno', 'Workshop scrapbook', 'Taped photos, notes and a handmade feel.']
-  ].map(([id, t, name, desc]) => ({ id, t, name, desc }));
+  const { TYPES, D } = window.LIB;
   const $ = s => document.querySelector(s), grid = $('#lgrid'), chips = $('#chips'), view = $('#view');
-  const label = d => `${TYPES[d.t]} demo: ${d.name}`;
+  const label = d => d.value;
 
   grid.innerHTML = D.map((d, i) => `<article class="lc" data-t="${d.t}">
     <button class="shot" type="button" data-i="${i}" aria-label="See the full ${d.name} design"><img src="assets/library/${d.id}-t.webp" alt="${d.name} ${TYPES[d.t].toLowerCase()} homepage design" loading="lazy" width="720" height="480"><span>DEMO</span></button>

@@ -234,6 +234,7 @@ qf.addEventListener('input', () => { err.textContent = ''; });
 qf.addEventListener('change', e => { // single-choice steps auto-advance
   const st = e.target.closest('.qstep');
   if (st && $('[data-single]', st) && qi < last && !reduce) setTimeout(() => valid() || showQ(qi + 1), 260);
+  if (e.target === $('#qPick input') && !e.target.value) { e.target.checked = false; $('#qPick').click(); return; } // keyboard landed on the empty tile
   if (e.target.name === 'look') {
     const own = e.target.value === 'Own link';
     $('#qRefWrap').hidden = !own;
@@ -255,22 +256,51 @@ qf.addEventListener('submit', e => {
   showQ(qsteps.length - 1);
 });
 showQ(0);
-// style picked on styles.html arrives via sessionStorage
+// "More designs" tile: opens a picker with every demo + live site (data in library-data.js)
+const pickTile = $('#qPick'), pickR = $('input', pickTile), picker = $('#qPicker');
+const PICKS = [...LIB.LIVE, ...LIB.D], TAGS = { live: 'Live sites', ...LIB.TYPES };
+function applyPick(p) {
+  pickR.value = p.value; pickTile.classList.add('picked');
+  let im = $('.pk-sel', pickTile); if (!im) { im = document.createElement('img'); im.className = 'pk-sel'; im.alt = ''; $('.stack', pickTile).append(im); }
+  im.src = p.img; $('em', pickTile).textContent = p.name; $('small', pickTile).textContent = 'Change design →';
+  pickR.checked = true;
+}
+function setLook(v) { // returns true when the value matched an option
+  const r = $$('[name=look]', qf).find(x => x.value === v);
+  if (r) { r.checked = true; return true; }
+  const p = PICKS.find(x => x.value === v); if (p) { applyPick(p); return true; }
+  return false;
+}
+$('#pkGrid').innerHTML = PICKS.map((p, i) => `<button type="button" data-i="${i}" data-t="${p.t}"><img src="${p.img}" alt="" loading="lazy" width="720" height="480"><b>${p.name}</b><small>${TAGS[p.t].toUpperCase()}</small></button>`).join('');
+const pkCount = PICKS.reduce((c, p) => (c[p.t] = (c[p.t] || 0) + 1, c), {});
+$('#pkChips').innerHTML = `<button type="button" data-f="all" aria-pressed="true">All<b>${PICKS.length}</b></button>` +
+  Object.entries(TAGS).map(([k, v]) => `<button type="button" data-f="${k}" aria-pressed="false">${v}<b>${pkCount[k]}</b></button>`).join('');
+$('.pick-opt small').textContent = `${PICKS.length} more →`;
+$('#pkChips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $$('#pkChips button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $$('#pkGrid button').forEach(x => x.hidden = b.dataset.f !== 'all' && x.dataset.t !== b.dataset.f);
+});
+pickTile.addEventListener('click', e => { // the tile opens the picker instead of selecting itself
+  e.preventDefault();
+  $$('#pkGrid button').forEach(x => x.setAttribute('aria-current', PICKS[x.dataset.i].value === pickR.value && pickR.checked));
+  picker.showModal();
+});
+$('#pkGrid').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  applyPick(PICKS[b.dataset.i]); picker.close();
+  pickR.dispatchEvent(new Event('change', { bubbles: true })); // same auto-advance as the other looks
+});
+$('#pkX').addEventListener('click', () => picker.close());
+picker.addEventListener('click', e => { if (e.target === picker) picker.close(); });
+// style picked on styles.html / library.html arrives via sessionStorage
 {
   const look = sessionStorage.getItem('fw-look'), ref = sessionStorage.getItem('fw-ref');
-  let r = look && $$('[name=look]', qf).find(x => x.value === look);
-  // a design picked in library.html gets its own option at the front of the list
-  if (!r && look && look.includes(' demo: ')) {
-    const l = document.createElement('label'), img = sessionStorage.getItem('fw-look-img') || '';
-    l.innerHTML = `<input type="radio" name="look"><span>${/^assets\/library\/[\w-]+\.webp$/.test(img) ? `<img src="${img}" alt="">` : ''}<em></em></span>`;
-    r = l.querySelector('input'); r.value = look; l.querySelector('em').textContent = look.split(' demo: ')[1];
-    $('[name=look]', qf).closest('label').before(l);
-  }
-  if (r) { r.checked = true; $('#qRefWrap').hidden = look !== 'Own link'; if (ref) $('#qRef').value = ref; }
+  if (look && setLook(look)) { $('#qRefWrap').hidden = look !== 'Own link'; if (ref) $('#qRef').value = ref; }
 }
 // "Make mine like this" + plan buttons prefill the quote
 $$('[data-like]').forEach(b => b.addEventListener('click', () => {
-  const r = $(`[name=look][value="${b.dataset.like}"]`, qf); if (r) r.checked = true;
+  setLook(b.dataset.like);
   $('#quote').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 }));
 // plan cards: 3D tilt that follows the mouse
@@ -289,6 +319,7 @@ let aoPages = 0;
 function aoCalc() {
   const plan = $('[name=aoplan]:checked', aoBox), feats = [];
   let total = +plan.dataset.price + aoPages * 40;
+  aoBox.dataset.plan = plan.value; // add-ons panel takes the plan's metal colour
   $$('.ao input[type=checkbox]', aoBox).forEach(c => {
     const inc = c.dataset.in.split(',').includes(plan.value);
     c.disabled = inc; if (inc) c.checked = false;
