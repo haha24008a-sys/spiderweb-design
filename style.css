@@ -439,3 +439,10 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 .pk-top,.pk-chips{flex:none}
 .pk-grid{flex:1;min-height:0;align-content:start}
 .pk-grid img{height:auto;flex:none}
+
+.cd-panel[hidden]{display:none}
+.cd-x{width:34px;height:34px;flex:none;margin-left:10px;border-radius:50%;border:0;background:rgb(var(--fg)/.08);color:inherit;font-size:20px;line-height:1;cursor:pointer}
+.cd-x:hover{background:rgb(var(--fg)/.14)}
+.cd-x:focus-visible{outline:2px solid rgb(var(--acc));outline-offset:2px}
+@media(max-width:600px){.chat-h .live,.chat-h small{display:none}}
+.chat-h>div{flex:1;min-width:0}

@@ -199,6 +199,9 @@ if (innerWidth < 600) input.placeholder = 'Ask me anything…';
 $('#cdOpen').addEventListener('click', () => { openChat(); input.focus(); });
 $('#cdMin').addEventListener('click', () => { if (!panel.hidden) panel.hidden = true; else dock.classList.add('mini'); input.blur(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) panel.hidden = true; });
+$('#cdX').addEventListener('click', () => { panel.hidden = true; input.blur(); });
+// tap anywhere outside the chat to close it
+document.addEventListener('pointerdown', e => { if (!panel.hidden && !dock.contains(e.target)) { panel.hidden = true; input.blur(); } });
 $$('[data-open-chat]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openChat(); input.focus(); }));
 $$('#chips button').forEach(b => b.addEventListener('click', () => ask(b.textContent)));
 
