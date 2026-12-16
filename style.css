@@ -503,3 +503,7 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 .pc.m-onyx .amt span{-webkit-text-fill-color:var(--soft)}
 #toast{position:fixed;left:50%;bottom:90px;z-index:80;transform:translate(-50%,8px);opacity:0;pointer-events:none;background:rgb(var(--fg));color:rgb(var(--bg));padding:10px 16px;border-radius:99px;font:500 13px var(--sans);white-space:nowrap;transition:opacity .2s,transform .2s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+/* footer wordmark: spider for the i-dot, a web for the full stop */
+.fi{position:relative;display:inline-block}
+.fi-sp{position:absolute;left:50%;bottom:.68em;width:.3em;height:.475em;transform:translateX(-50%);overflow:visible}
+.f-web{display:inline-block;width:.24em;height:.24em;margin-left:.04em;vertical-align:baseline}
