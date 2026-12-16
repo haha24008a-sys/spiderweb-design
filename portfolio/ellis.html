@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ellis Vale — Photographer (demo)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ea;--bg2:#ede6dc;--ink:#23231f;--mute:#6f6a60;--line:#23231f26}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.mono{font:400 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.wrap{width:min(1312px,100% - 48px);margin-inline:auto}
+nav{display:flex;justify-content:space-between;align-items:center;height:78px}
+nav b{font:500 26px "Cormorant Garamond",serif}
+nav div{display:flex;gap:28px;font-size:13px}
+nav div a,.enq{text-decoration:none}
+.enq{border-bottom:1px solid var(--ink);padding-bottom:3px}
+.hero{text-align:center;padding:56px 0 40px}
+.hero h1{font:400 clamp(52px,7vw,96px)/1 "Cormorant Garamond",serif;letter-spacing:-.01em;margin:22px 0 14px}
+.hero h1 em{font-style:italic}
+.hero p{color:#4d4a44}
+figure{margin:0}
+.cover{aspect-ratio:1312/522;overflow:hidden;background:#ddd}
+.cap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.cap p{font:400 18px "Cormorant Garamond",serif}
+.cap .mono:last-child{text-align:right}
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:10px 0 28px}
+.head h2{font:400 clamp(44px,5vw,64px)/1 "Cormorant Garamond",serif}
+.head p{max-width:230px;color:#4d4a44;font-size:13px}
+.series{display:grid;grid-template-columns:754fr 530fr;gap:28px 28px}
+.series .b{grid-template-columns:530fr 754fr}
+.row2{display:grid;grid-template-columns:530fr 754fr;gap:28px;margin-top:40px}
+.sr a{display:block;text-decoration:none}
+.sr .ph{overflow:hidden;background:#ddd;aspect-ratio:754/439}
+.row2 .sr .ph{aspect-ratio:auto;height:404px}
+.series .sr:nth-child(2) .ph{aspect-ratio:auto;height:100%;max-height:439px}
+.sr img{transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.sr:hover img{transform:scale(1.03)}
+.sr .m{display:flex;justify-content:space-between;align-items:start;padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.sr h3{font:400 26px/1.1 "Cormorant Garamond",serif}
+.about{background:var(--bg2);padding:72px 0}
+.about .wrap{display:grid;grid-template-columns:420px 1fr;gap:clamp(40px,22vw,300px);align-items:center;padding-left:64px}
+.about .pic{aspect-ratio:420/350;overflow:hidden}
+.about figcaption{margin-top:12px}
+.about h2{font:italic 400 clamp(40px,4.4vw,56px)/1.05 "Cormorant Garamond",serif;margin:16px 0 18px}
+.about p{color:#4d4a44;max-width:465px}
+.about p+p{margin-top:14px}
+.cta{background:#262622;color:#f3efe6;text-align:center;padding:90px 20px 100px}
+.cta .mono{color:#a9a498}
+.cta h2{font:400 clamp(44px,5.6vw,72px)/1 "Cormorant Garamond",serif;margin:18px 0 14px}
+.cta p{color:#cfcabe;font-size:14px}
+.cta a.mail{display:inline-block;margin-top:24px;border-bottom:1px solid #f3efe6;padding-bottom:4px;text-decoration:none}
+footer{background:#262622;border-top:1px solid #ffffff1a}
+footer .wrap{display:flex;justify-content:space-between;padding:22px 0 76px}
+footer .mono{color:#a9a498}
+footer a{text-decoration:none}
+.demo{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;background:#262622;color:#f3efe6;padding:10px 16px;border-radius:999px;font:400 12px/1 "JetBrains Mono",monospace;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px -8px #0006}
+@media(max-width:860px){
+  nav div{display:none}
+  .cap{grid-template-columns:1fr}.cap .mono{display:none}.cap p{text-align:center}
+  .series,.row2{grid-template-columns:1fr}
+  .row2 .sr .ph,.series .sr:nth-child(2) .ph{height:auto;aspect-ratio:4/3}
+  .head{flex-direction:column;align-items:start}
+  .about .wrap{grid-template-columns:1fr;padding-left:0;gap:32px}
+  .cover{aspect-ratio:4/3}
+  section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><b>Ellis Vale</b><div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div><a class="enq mono" style="color:var(--ink)" href="#contact">Enquire ↗</a></nav>
+  <header class="hero">
+    <p class="mono">Independent photographer &nbsp;/&nbsp; Portfolio</p>
+    <h1>The space <em>between.</em></h1>
+    <p>Photographs of people, places, and the traces they leave.</p>
+  </header>
+  <figure>
+    <div class="cover"><img src="img/ellis-cover.webp" alt="Misty coast with sea stacks, waves and a lone figure on the sand" fetchpriority="high"></div>
+    <figcaption class="cap"><span class="mono">Fig. 01</span><p>Where the Water Goes · Oregon Coast</p><span class="mono">35 mm / colour</span></figcaption>
+  </figure>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <p class="mono">01 / Portfolio</p>
+    <div class="head"><h2>Selected series</h2><p>Four ongoing studies in people, form, and the everyday.</p></div>
+    <div class="series">
+      <div class="sr"><a href="#"><div class="ph"><img src="img/ellis-s1.webp" alt="Woman resting her chin on her hand by a window in soft light" loading="lazy"></div><div class="m"><div><h3>Soft Hours</h3><span class="mono">Portraiture</span></div><span class="mono">01 / 04</span></div></a></div>
+      <div class="sr"><a href="#"><div class="ph"><img src="img/ellis-s2.webp" alt="Sunlit concrete staircase in an empty hall" loading="lazy"></div><div class="m"><div><h3>Forms of Silence</h3><span class="mono">Architecture</span></div><span class="mono">02 / 04</span></div></a></div>
+    </div>
+    <div class="row2">
+      <div class="sr"><a href="#"><div class="ph"><img src="img/ellis-s3.webp" alt="Pear, clay vase with blossom and folded linen on a wooden table" loading="lazy"></div><div class="m"><div><h3>Table Studies</h3><span class="mono">Still life</span></div><span class="mono">03 / 04</span></div></a></div>
+      <div class="sr"><a href="#"><div class="ph"><img src="img/ellis-s4.webp" alt="Lone figure watching a lit train pass a glass station at dusk" loading="lazy"></div><div class="m"><div><h3>Midnight Transit</h3><span class="mono">Documentary</span></div><span class="mono">04 / 04</span></div></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <figure><div class="pic"><img src="img/ellis-me.webp" alt="Black and white portrait of Ellis Vale holding a camera in a studio" loading="lazy"></div><figcaption class="mono">Fig. 02 &nbsp;/&nbsp; Ellis Vale</figcaption></figure>
+    <div>
+      <p class="mono">02 / Behind the lens</p>
+      <h2>I’m Ellis Vale.</h2>
+      <p>I’m an independent photographer based in Portland, Oregon. I work with natural light whenever I can, and I’m drawn to quiet gestures, familiar places, and the details we tend to walk past.</p>
+      <p>My work moves between portraiture, spaces, and personal documentary projects.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <p class="mono">03 / Commissions &amp; collaborations</p>
+  <h2>Let’s make something.</h2>
+  <p>Available for editorial commissions, portrait sessions, and creative collaborations.</p>
+  <a class="mail" href="#">hello@ellisvale.example ↗</a>
+</section>
+<footer><div class="wrap"><span class="mono">© Ellis Vale</span><span class="mono">Photography portfolio</span><a class="mono" href="#">Back to top ↑</a></div></footer>
+<a class="demo" href="../index.html#portfolio">Demo portfolio by Spiderweb Design ↗</a>
+</body>
+</html>
