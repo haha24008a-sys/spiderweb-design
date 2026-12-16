@@ -154,6 +154,7 @@ $$('[data-rip]').forEach(b => b.addEventListener('pointerdown', e => { const r =
 const log = $('#log'), form = $('#chatForm'), input = $('#chatIn');
 const history = [];
 const FAQ = [
+  [/portfolio|resume|cv|student|freelanc|personal site|my work/i, "Portfolio sites for students, designers, writers and freelancers: Starter from S$150 is one page with up to 12 pieces of work. Pro from S$250 adds a page per project, a CV download and a contact form, and it's the most picked. Signature from S$400 adds a custom intro animation, up to 10 project pages and a blog. See the demos under Portfolio sites."],
   [/add.?on|extra page|more page|another page|logo|language|chinese|malay|rush|extra feature/i, "You can add extras to any plan: extra pages S$40 each, online booking S$60, online orders with PayNow S$80, owner dashboard S$100, AI chatbot S$80, membership card S$60, logo design S$50, Google Business Profile S$30, a Chinese or Malay version S$50, photo touch-up S$30, and a 3-day rush launch S$50. Try the add-ons builder under Pricing to see your total."],
   [/style|look|design|theme|feel/i, "There are three house styles: Cinematic (dark and dramatic), Luxury editorial (ivory, gold, magazine feel) and Cozy & welcoming (warm and friendly). See them all on the Styles page. Don't love any? Send a link to a site you like in the free quote and I'll design yours in that spirit."],
   [/price|cost|how much|budget|\$|fee|charge|plan|bronze|silver|gold|platinum/i, "Four plans: Bronze from S$150 is a 1-page site, best for new home businesses and stalls. Silver from S$200 is up to 3 pages, best for cafés, salons and clinics with a menu. Gold from S$300 adds an owner dashboard for sales and bookings, and it's the most picked. Platinum from S$400 adds online orders, PayNow, an AI chatbot and a membership card. You see a free demo of your own site before paying anything."],
@@ -339,7 +340,7 @@ function aoCalc() {
 // the chosen plan shows as a card at the top of the quote form
 function showPlan() {
   const p = qf.dataset.plan; $('#qPlan').hidden = !p; if (!p) return;
-  $('#qpDot').className = 'qp-dot m-' + p.toLowerCase();
+  $('#qpDot').className = 'qp-dot m-' + p.toLowerCase().split(' ')[0]; // 'Portfolio Pro' -> m-portfolio
   $('#qpName').textContent = p + ' plan';
   $('#qpAdd').textContent = qf.dataset.addons && qf.dataset.addons !== '-' ? ' + ' + qf.dataset.addons : '';
   $('#qpEst').textContent = qf.dataset.estimate;
@@ -348,6 +349,12 @@ $('#qpX').addEventListener('click', () => { delete qf.dataset.plan; delete qf.da
 aoBox.addEventListener('change', aoCalc);
 $$('[data-step]', aoBox).forEach(b => b.addEventListener('click', () => { aoPages = Math.min(10, Math.max(0, aoPages + +b.dataset.step)); aoCalc(); }));
 $$('[data-plan]').forEach(a => a.addEventListener('click', () => { const r = $(`[name=aoplan][value="${a.dataset.plan}"]`, aoBox); if (r) r.checked = true; aoCalc(); }));
+// portfolio tiers skip the add-ons builder: plan + price go straight into the quote
+$$('[data-pf]').forEach(a => a.addEventListener('click', () => {
+  qf.dataset.plan = a.dataset.pf; qf.dataset.addons = '-'; qf.dataset.estimate = `from S$${a.dataset.price}`;
+  const t = $('[name=type][value="Portfolio / personal"]', qf); if (t) t.checked = true;
+  showPlan();
+}));
 aoCalc();
 $('#aoGo').addEventListener('click', aoCalc);
 delete qf.dataset.plan; delete qf.dataset.addons; delete qf.dataset.estimate; // only fill the quote once the visitor touches pricing

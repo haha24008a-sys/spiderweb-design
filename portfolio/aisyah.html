@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aisyah Rahman — Graphic designer (demo)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2efe9;--ink:#141414;--acc:#ff4a1c;--mute:#6d6a64}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.55 Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:2px solid var(--ink)}
+nav b{font-weight:900;letter-spacing:-.02em}
+nav div{display:flex;gap:22px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--acc)}
+.hero{padding:9vh 0 7vh;display:grid;gap:28px}
+.hero h1{font-weight:900;font-size:clamp(64px,15.5vw,230px);line-height:.82;letter-spacing:-.055em;text-transform:uppercase}
+.hero h1 span{color:var(--acc)}
+.hero-row{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.hero-row p{font-size:clamp(20px,2.2vw,28px);line-height:1.25;font-weight:500;max-width:22ch}
+.avail{display:inline-flex;align-items:center;gap:10px;justify-self:end}
+.avail::before{content:"";width:10px;height:10px;border-radius:50%;background:#1fbf5c;box-shadow:0 0 0 4px #1fbf5c33}
+.ticker{overflow:hidden;border-block:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:14px 0;white-space:nowrap}
+.ticker div{display:inline-block;animation:t 28s linear infinite;font-weight:800;font-size:22px;text-transform:uppercase}
+.ticker i{color:var(--acc);font-style:normal;margin:0 22px}
+@keyframes t{to{transform:translateX(-50%)}}
+section{padding:90px 0}
+.head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:34px;gap:20px}
+.head h2{font-weight:900;font-size:clamp(36px,6vw,80px);letter-spacing:-.04em;line-height:.9;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.pj{grid-column:span 6;text-decoration:none}
+.pj:nth-child(3n+1){grid-column:span 7}.pj:nth-child(3n+2){grid-column:span 5}.pj:nth-child(3n){grid-column:span 12}
+.pj figure{overflow:hidden;background:#ddd;aspect-ratio:3/2}
+.pj:nth-child(3n) figure{aspect-ratio:21/8}
+.pj img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .9s cubic-bezier(.2,.7,.1,1),filter .5s;filter:grayscale(.25)}
+.pj:hover img{transform:scale(1.04);filter:none}
+.pj-m{display:flex;justify-content:space-between;padding-top:12px;gap:16px}
+.pj h3{font-weight:800;font-size:22px;letter-spacing:-.01em}
+.pj:hover h3{color:var(--acc)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;border-top:2px solid var(--ink);padding-top:40px}
+.about p.big{font-size:clamp(24px,2.8vw,38px);line-height:1.15;font-weight:500;letter-spacing:-.01em}
+.about p.big em{font-style:normal;color:var(--acc)}
+.svc{list-style:none;padding:0}
+.svc li{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #14141430;font-weight:500;font-size:19px}
+.clients{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:34px;font-weight:800;font-size:clamp(20px,2.4vw,30px);color:var(--mute);text-transform:uppercase;letter-spacing:-.02em}
+.cta{background:var(--acc);color:var(--ink);text-align:center;padding:110px 20px}
+.cta h2{font-weight:900;font-size:clamp(48px,10vw,150px);line-height:.85;letter-spacing:-.05em;text-transform:uppercase}
+.cta a.btn{display:inline-block;margin-top:34px;background:var(--ink);color:var(--bg);padding:18px 30px;border-radius:999px;text-decoration:none;font-weight:800;font-size:18px;transition:transform .3s}
+.cta a.btn:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.cta .links{margin-top:22px;display:flex;gap:22px;justify-content:center}
+footer{padding:26px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.demo{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;background:#141414;color:#fff;padding:10px 16px;border-radius:999px;font:500 12px/1 "JetBrains Mono",monospace;text-decoration:none;box-shadow:0 8px 24px -8px #0008;white-space:nowrap}
+.demo b{color:var(--acc)}
+@media(max-width:760px){
+  nav div a:not(:last-child){display:none}
+  .hero-row,.about{grid-template-columns:1fr}
+  .avail{justify-self:start}
+  .pj,.pj:nth-child(n){grid-column:span 12}
+  .pj:nth-child(3n) figure{aspect-ratio:3/2}
+  section{padding:64px 0}
+}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><b>AISYAH RAHMAN®</b><div class="mono"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+  <header class="hero">
+    <h1>Aisyah<br>Rahman<span>.</span></h1>
+    <div class="hero-row">
+      <p>Graphic designer in Singapore. I make brands that people remember after one look.</p>
+      <span class="avail mono">Open for projects · Jan 2027</span>
+    </div>
+  </header>
+</div>
+<div class="ticker" aria-hidden="true"><div>Branding<i>✺</i>Posters<i>✺</i>Packaging<i>✺</i>Menus<i>✺</i>Web design<i>✺</i>Type<i>✺</i>Branding<i>✺</i>Posters<i>✺</i>Packaging<i>✺</i>Menus<i>✺</i>Web design<i>✺</i>Type<i>✺</i></div></div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head"><h2>Selected<br>work</h2><span class="mono">2023 — 2026</span></div>
+    <div class="grid">
+      <a class="pj" href="#"><figure><img src="../assets/library/48-13-t.webp" alt="Vintage barber poster brand with red letterpress type" loading="lazy"></figure><div class="pj-m"><h3>Sharp &amp; Co. Barbers</h3><span class="mono">Brand · Poster</span></div></a>
+      <a class="pj" href="#"><figure><img src="../assets/library/76-25-t.webp" alt="Izakaya site with red lanterns and neon" loading="lazy"></figure><div class="pj-m"><h3>Yoru Izakaya</h3><span class="mono">Identity · Web</span></div></a>
+      <a class="pj" href="#"><figure><img src="../assets/library/76-5-t.webp" alt="Swiss modernist café brand in red and blue" loading="lazy"></figure><div class="pj-m"><h3>Kopi Grid</h3><span class="mono">Brand system · Menu</span></div></a>
+      <a class="pj" href="#"><figure><img src="../assets/library/76-23-t.webp" alt="Pop zine salon brand with neon gradients" loading="lazy"></figure><div class="pj-m"><h3>Glow Lab Salon</h3><span class="mono">Campaign</span></div></a>
+      <a class="pj" href="#"><figure><img src="../assets/library/140-314-t.webp" alt="Retro diner menu in sky blue and cream" loading="lazy"></figure><div class="pj-m"><h3>Sunny Side Diner</h3><span class="mono">Menu · Signage</span></div></a>
+      <a class="pj" href="#"><figure><img src="../assets/library/48-7-t.webp" alt="Renovation brand on an electric blue blueprint grid" loading="lazy"></figure><div class="pj-m"><h3>Blueline Reno</h3><span class="mono">Brand · Web</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <p class="mono" style="margin-bottom:18px">About</p>
+      <p class="big">Six years designing for cafés, salons and small brands. I care about <em>one strong idea</em>, set in big, confident type.</p>
+      <div class="clients"><span>Yoru</span><span>Kopi Grid</span><span>Glow Lab</span><span>Blueline</span><span>Sunny Side</span></div>
+    </div>
+    <div>
+      <p class="mono" style="margin-bottom:18px">What I do</p>
+      <ul class="svc"><li>Brand identity<span class="mono">01</span></li><li>Posters &amp; campaigns<span class="mono">02</span></li><li>Menus &amp; packaging<span class="mono">03</span></li><li>Website design<span class="mono">04</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <p class="mono">Got a project?</p>
+  <h2>Let’s make<br>it loud.</h2>
+  <a class="btn" href="#">hello@aisyah.studio</a>
+  <div class="links mono"><a href="#">Instagram</a><a href="#">Behance</a><a href="#">LinkedIn</a></div>
+</section>
+<div class="wrap"><footer class="mono"><span>© 2026 Aisyah Rahman</span><span>Singapore</span></footer></div>
+<a class="demo" href="../index.html#portfolio">Demo portfolio by <b>Spiderweb Design</b> ↗</a>
+</body>
+</html>

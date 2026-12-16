@@ -44,6 +44,8 @@ section{position:relative}
 .logo sup{font-size:11px}
 .nav{display:flex;gap:28px;font-size:14px}
 .nav a{text-decoration:none;opacity:.8}.nav a:hover{opacity:1}
+.nav a{white-space:nowrap}
+@media(max-width:1180px){.nav{gap:18px;font-size:13px}.nav a[href="#lab"]{display:none}}
 .top-r{display:flex;gap:10px;align-items:center}
 .moods{display:flex;gap:4px;padding:4px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line)}
 .moods button{width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
@@ -463,3 +465,13 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 .qp-edit{font-size:13px;text-decoration:underline;text-underline-offset:3px;color:rgb(var(--mute))}
 .qp-x{width:30px;height:30px;flex:none;border-radius:50%;border:0;background:rgb(var(--fg)/.08);color:inherit;font-size:18px;line-height:1;cursor:pointer}
 @media(max-width:600px){.qplan{flex-wrap:wrap}.qplan>div{flex-basis:calc(100% - 46px)}.qplan strong{margin-left:46px;margin-right:auto;font-size:16px}}
+
+/* portfolio sites section: 3 demos + 3 tiers */
+.pf-work{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pf-work .badge-live::before{background:rgb(var(--acc))}
+.pf-price{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px}
+.pf-price .pc.hot{box-shadow:0 0 0 2px rgb(var(--acc))}
+.qp-dot.m-portfolio{background:linear-gradient(135deg,rgb(var(--acc)),rgb(var(--fg)/.35))}
+@media(max-width:1000px){.pf-work{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.pf-price{grid-template-columns:1fr}}
+@media(max-width:600px){.pf-work{grid-template-columns:1fr}}

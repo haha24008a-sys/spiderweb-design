@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ethan Lim — Computer Science student (demo)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f14;--card:#121821;--line:#223040;--fg:#e6edf3;--mute:#8b98a8;--acc:#7ee787;--acc2:#79c0ff}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.6 "Space Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--fg);background-image:radial-gradient(circle at 1px 1px,#ffffff10 1px,transparent 0);background-size:26px 26px}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:14px}
+nav b{color:var(--acc)}
+nav div{display:flex;gap:20px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--fg)}
+.hero{padding:12vh 0 10vh}
+.prompt{color:var(--mute);font-size:15px}
+.prompt span{color:var(--acc)}
+.hero h1{font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.035em;font-weight:700;margin:18px 0 22px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(18px,2vw,22px);color:var(--mute);max-width:38ch}
+.cur{display:inline-block;width:.55em;height:1em;background:var(--acc);vertical-align:-.12em;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:500;border:1px solid var(--line);background:var(--card);transition:border-color .2s,transform .2s}
+.btn:hover{border-color:var(--acc);transform:translateY(-2px)}
+.btn.main{background:var(--acc);color:#07130a;border-color:var(--acc)}
+section{padding:70px 0}
+h2{font-size:14px;color:var(--acc);font-family:"JetBrains Mono",monospace;font-weight:500;margin-bottom:24px}
+h2::before{content:"// "}
+.pjs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.pj:hover{border-color:#3a5068;transform:translateY(-3px)}
+.vis{height:170px;position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+.pj-b{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pj h3{font-size:22px;letter-spacing:-.01em}
+.pj p{color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font:12px "JetBrains Mono",monospace;padding:4px 9px;border-radius:6px;background:#1a2330;color:var(--acc2)}
+.pj-l{display:flex;gap:16px;font-size:14px;margin-top:6px}
+.pj-l a{color:var(--acc);text-decoration:none}
+/* project visuals, drawn in CSS */
+.v1{background:linear-gradient(160deg,#10331d,#0b0f14)}
+.v1 .row{position:absolute;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:10px;background:#0b0f14cc;border:1px solid #2c4a35;font:13px "JetBrains Mono",monospace}
+.v1 .row b{color:var(--acc)}
+.v2{background:linear-gradient(160deg,#1a2a44,#0b0f14)}
+.v2 i{position:absolute;bottom:0;width:11%;background:linear-gradient(var(--acc2),#1f4f7a);border-radius:6px 6px 0 0}
+.v3{background:linear-gradient(160deg,#3a1d3f,#0b0f14);display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:22px}
+.v3 i{border-radius:4px;background:#ffffff14}
+.v3 i.on{background:#e78bd8}.v3 i.mid{background:#e78bd866}
+.v4{background:linear-gradient(160deg,#3d2a12,#0b0f14);padding:20px 22px;font:13px/1.7 "JetBrains Mono",monospace;color:#d6c2a2}
+.v4 b{color:#ffa657;font-weight:400}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills span{padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px}
+.tl{border-left:2px solid var(--line);padding-left:24px;display:grid;gap:30px}
+.tl div{position:relative}
+.tl div::before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl small{color:var(--mute);font:13px "JetBrains Mono",monospace}
+.tl h3{font-size:20px;margin:2px 0}
+.tl p{color:var(--mute)}
+.contact{text-align:center;padding:100px 0 120px}
+.contact p.big{font-size:clamp(32px,5vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-bottom:24px}
+.contact .btns{justify-content:center}
+footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between}
+.demo{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;background:#e6edf3;color:#0b0f14;padding:10px 16px;border-radius:999px;font:500 12px/1 "JetBrains Mono",monospace;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px -8px #000}
+@media(max-width:720px){.pjs{grid-template-columns:1fr}nav div a:not(:last-child){display:none}section{padding:54px 0}}
+@media(prefers-reduced-motion:reduce){.cur{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="mono"><b>~/ethan</b><div><a href="#projects">projects</a><a href="#exp">experience</a><a href="#contact">contact</a></div></nav>
+  <header class="hero">
+    <p class="prompt mono"><span>ethan@nus</span>:~$ whoami</p>
+    <h1>Hi, I’m Ethan.<br>I build <em>useful apps</em>.</h1>
+    <p>Year 3 Computer Science at NUS. Looking for a summer 2027 software internship.<span class="cur" aria-hidden="true"></span></p>
+    <div class="btns"><a class="btn main" href="#">↓ Download CV</a><a class="btn" href="#">GitHub</a><a class="btn" href="#">LinkedIn</a></div>
+  </header>
+</div>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>projects</h2>
+    <div class="pjs">
+      <article class="pj">
+        <div class="vis v1" aria-hidden="true"><div class="row" style="top:22px">Bus 190 <b>2 min</b></div><div class="row" style="top:68px">Bus 972 <b>6 min</b></div><div class="row" style="top:114px">Bus 75 <b>11 min</b></div></div>
+        <div class="pj-b"><h3>BusBuddy</h3><p>Live SG bus arrival times with a home-screen widget. 2,000+ downloads.</p><div class="tags"><span>Kotlin</span><span>LTA DataMall</span><span>Jetpack</span></div><div class="pj-l"><a href="#">Play Store ↗</a><a href="#">Code ↗</a></div></div>
+      </article>
+      <article class="pj">
+        <div class="vis v2" aria-hidden="true"><i style="left:8%;height:40%"></i><i style="left:22%;height:65%"></i><i style="left:36%;height:52%"></i><i style="left:50%;height:82%"></i><i style="left:64%;height:58%"></i><i style="left:78%;height:90%"></i></div>
+        <div class="pj-b"><h3>HawkerHunt</h3><p>Finds the shortest queue at nearby hawker stalls from crowd reports. Won 2nd at a campus hackathon.</p><div class="tags"><span>React</span><span>Supabase</span><span>Maps API</span></div><div class="pj-l"><a href="#">Live demo ↗</a><a href="#">Code ↗</a></div></div>
+      </article>
+      <article class="pj">
+        <div class="vis v3" aria-hidden="true"><i class="on"></i><i></i><i class="mid"></i><i class="on"></i><i></i><i class="on"></i><i class="mid"></i><i></i><i class="on"></i><i class="on"></i><i class="mid"></i><i></i><i></i><i class="on"></i><i class="mid"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="mid"></i><i></i></div>
+        <div class="pj-b"><h3>ModPlan</h3><p>Plans your NUS modules and exam timetable with no clashes. Used by 600 students last semester.</p><div class="tags"><span>TypeScript</span><span>Next.js</span><span>NUSMods API</span></div><div class="pj-l"><a href="#">Live demo ↗</a><a href="#">Code ↗</a></div></div>
+      </article>
+      <article class="pj">
+        <div class="vis v4 mono" aria-hidden="true"><b>&gt;&gt;&gt;</b> model.predict(img)<br>'plastic bottle' <b>0.97</b><br><b>&gt;&gt;&gt;</b> bin_for('plastic')<br>'blue recycling bin'</div>
+        <div class="pj-b"><h3>SortIt</h3><p>Point your camera at rubbish and it tells you which bin it goes in. Final-year module project.</p><div class="tags"><span>Python</span><span>PyTorch</span><span>FastAPI</span></div><div class="pj-l"><a href="#">Write-up ↗</a><a href="#">Code ↗</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>skills</h2>
+    <div class="skills"><span>Python</span><span>TypeScript</span><span>React</span><span>Kotlin</span><span>SQL</span><span>Supabase</span><span>Git</span><span>Figma</span><span>PyTorch</span></div>
+  </div>
+</section>
+
+<section id="exp">
+  <div class="wrap">
+    <h2>experience</h2>
+    <div class="tl">
+      <div><small>May – Aug 2026</small><h3>Software intern · Fintech startup</h3><p>Built an internal dashboard in React used by 3 teams.</p></div>
+      <div><small>2025 – now</small><h3>Teaching assistant · Intro to Programming</h3><p>Run weekly tutorials for 30 first-year students.</p></div>
+      <div><small>2024 – 2028</small><h3>B.Comp Computer Science · NUS</h3><p>GPA 4.5 / 5. Dean’s List AY24/25.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="big">Hiring an intern?<br>Let’s talk.</p>
+    <div class="btns"><a class="btn main" href="#">ethan.lim@u.nus.edu</a><a class="btn" href="#">↓ CV (PDF)</a></div>
+  </div>
+</section>
+<div class="wrap"><footer class="mono"><span>© 2026 Ethan Lim</span><span>built with ♥ in SG</span></footer></div>
+<a class="demo" href="../index.html#portfolio">Demo portfolio by Spiderweb Design ↗</a>
+</body>
+</html>

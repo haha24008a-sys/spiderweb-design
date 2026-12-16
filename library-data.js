@@ -1,6 +1,6 @@
 // demo designs shared by library.html and the quote picker on index.html
 { // block scope: keeps TYPES/D out of the global scope (pages read window.LIB)
-const TYPES = { cafe: 'Café', barber: 'Barber', salon: 'Hair salon', western: 'Western restaurant', japanese: 'Japanese restaurant', reno: 'Renovation' };
+const TYPES = { cafe: 'Café', barber: 'Barber', salon: 'Hair salon', western: 'Western restaurant', japanese: 'Japanese restaurant', reno: 'Renovation', portfolio: 'Portfolio' };
 const D = [
   ['48-5', 'cafe', 'Cosy café', 'Warm candlelit photos and a soft serif headline.'],
   ['76-5', 'cafe', 'Swiss modernist', 'Huge bold type, primary red and blue, no frills.'],
@@ -20,7 +20,10 @@ const D = [
   ['76-25', 'japanese', 'Izakaya', 'Red lanterns, neon and vertical Japanese type.'],
   ['48-7', 'reno', 'Blueprint', 'Electric blue with architect grid lines.'],
   ['76-7', 'reno', 'Modern showroom', 'Warm wood interiors and a calm serif.'],
-  ['76-19', 'reno', 'Workshop scrapbook', 'Taped photos, notes and a handmade feel.']
+  ['76-19', 'reno', 'Workshop scrapbook', 'Taped photos, notes and a handmade feel.'],
+  ['pf-aisyah', 'portfolio', 'Designer', 'Huge black type, a work grid and one loud orange.'],
+  ['pf-ethan', 'portfolio', 'Student', 'Dark code style with projects, skills and a CV button.'],
+  ['pf-nadia', 'portfolio', 'Writer', 'Cream paper, green serif and a list of published work.']
 ].map(([id, t, name, desc]) => ({ id, t, name, desc }));
 // live client sites (values match the quote form's existing look values)
 const LIVE = [
