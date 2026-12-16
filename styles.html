@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pick your style — Spiderweb Design</title>
+<meta name="description" content="Browse Spiderweb Design's website styles: cinematic, luxury editorial and cozy. Pick one for your free quote, or send a link to a site you love.">
+<meta name="theme-color" content="#121419">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=10">
+<style>
+  .sp{padding:120px 0 80px}
+  .sp .h2{max-width:14ch}
+  .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+  .sc{display:flex;flex-direction:column;background:rgb(var(--card));box-shadow:0 0 0 1px var(--line);border-radius:18px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
+  @media(hover:hover){.sc:hover{transform:translateY(-8px);box-shadow:0 0 0 1px var(--line),0 30px 60px -24px rgb(0 0 0/.5)}}
+  .sc .shot{display:block;aspect-ratio:4/5;overflow:hidden;position:relative;background:#0002}
+  /* hover scrolls through the full-page design */
+  .sc .shot img{width:100%;height:auto;transform:translateY(0);transition:transform 7s cubic-bezier(.4,0,.2,1)}
+  @media(hover:hover){.sc:hover .shot img{transform:translateY(calc(-100% + 100cqh))}}
+  .sc .shot{container-type:size}
+  .sc .shot span{position:absolute;left:12px;bottom:12px;font:600 11px var(--mono);background:rgb(0 0 0/.6);color:#fff;padding:5px 10px;border-radius:99px}
+  .sc .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .sc small{font:500 12px var(--mono);color:rgb(var(--acc))}
+  .sc h3{font:600 26px/1.1 var(--display)}
+  .sc p{color:rgb(var(--mute));font-size:15px}
+  .sc p b{color:rgb(var(--fg));font-weight:600}
+  .sw{display:flex;gap:6px}.sw i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+  .sc .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+  .own{margin-top:20px;padding:30px;border-radius:18px;background:rgb(var(--card));box-shadow:0 0 0 1px var(--line);display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center}
+  .own h3{font:600 clamp(26px,3vw,36px)/1.1 var(--display);margin:10px 0 8px}
+  .own form{display:flex;gap:10px;flex-wrap:wrap}
+  .own input{flex:1;min-width:220px;padding:14px 16px;border-radius:99px;border:0;background:rgb(var(--fg)/.07);color:inherit;font:inherit;box-shadow:inset 0 0 0 1px var(--line)}
+  .own input:focus{outline:2px solid rgb(var(--acc));outline-offset:2px}
+  .own .err{color:#ec8a6f;font-size:13px;min-height:18px;width:100%}
+  .back{font:500 13px var(--mono);color:rgb(var(--mute))}
+  @media(max-width:960px){.sgrid{grid-template-columns:1fr 1fr}.own{grid-template-columns:1fr}}
+  @media(max-width:620px){.sgrid{grid-template-columns:1fr}.own{padding:22px}}
+</style>
+</head>
+<body data-mood="cin">
+<header class="top solid">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg class="lg-web" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.0 12.0L12.0 1.0M12.0 12.0L19.8 4.2M12.0 12.0L23.0 12.0M12.0 12.0L19.8 19.8M12.0 12.0L12.0 23.0M12.0 12.0L4.2 19.8M12.0 12.0L1.0 12.0M12.0 12.0L4.2 4.2M12.0 7.8Q13.2 9.1 15.0 9.0Q14.9 10.8 16.2 12.0Q14.9 13.2 15.0 15.0Q13.2 14.9 12.0 16.2Q10.8 14.9 9.0 15.0Q9.1 13.2 7.8 12.0Q9.1 10.8 9.0 9.0Q10.8 9.1 12.0 7.8M12.0 4.7Q14.1 6.9 17.1 6.9Q17.1 9.9 19.3 12.0Q17.1 14.1 17.1 17.1Q14.1 17.1 12.0 19.3Q9.9 17.1 6.9 17.1Q6.9 14.1 4.7 12.0Q6.9 9.9 6.9 6.9Q9.9 6.9 12.0 4.7M12.0 1.7Q15.0 4.8 19.3 4.7Q19.2 9.0 22.3 12.0Q19.2 15.0 19.3 19.3Q15.0 19.2 12.0 22.3Q9.0 19.2 4.7 19.3Q4.8 15.0 1.7 12.0Q4.8 9.0 4.7 4.7Q9.0 4.8 12.0 1.7" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>Spiderweb<span class="lg-d">&nbsp;Design</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html#work">Work</a><a href="styles.html" aria-current="page">Styles</a><a href="index.html#pricing">Pricing</a></nav>
+    <div class="top-r"><a class="login" href="portal.html">Client login</a><a class="btn solid" href="index.html#quote">Free quote <span class="arr">↗</span></a></div>
+  </div>
+</header>
+<main class="sp">
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to home</a>
+    <div class="sec-head" style="margin-top:24px"><div><p class="eyebrow">STYLE MENU</p><h1 class="h2">Pick your style.</h1></div><p class="lede">Hover a design to scroll through the full page. Pick one and it goes straight into your free quote.</p></div>
+
+    <div class="sgrid">
+      <article class="sc">
+        <a class="shot" href="assets/styles/cinematic.webp" target="_blank" rel="noopener" aria-label="Open the full Cinematic design"><img src="assets/styles/cinematic.webp" alt="Cinematic style: dark full-bleed homepage with big photography and coral accents" loading="lazy"><span>01 / FULL PAGE</span></a>
+        <div class="body"><small>01 / CINEMATIC</small><h3>Cinematic</h3>
+          <p>Dark, dramatic and photo-led. Big headlines, moody light and a bold accent colour.</p>
+          <p><b>Best for</b> barbers, bars, gyms, tattoo studios and night spots.</p>
+          <div class="sw" aria-hidden="true"><i style="background:#121419"></i><i style="background:#ec8a6f"></i><i style="background:#f2efe9"></i></div>
+          <div class="acts"><a class="btn solid" href="index.html#quote" data-pick="Cinematic style">Pick this style</a><a class="btn ghost" href="assets/styles/cinematic.webp" target="_blank" rel="noopener">Full design ↗</a></div></div>
+      </article>
+      <article class="sc">
+        <a class="shot" href="assets/styles/editorial.webp" target="_blank" rel="noopener" aria-label="Open the full Luxury editorial design"><img src="assets/styles/editorial.webp" alt="Luxury editorial style: ivory and gold homepage with serif type and magazine layout" loading="lazy"><span>02 / FULL PAGE</span></a>
+        <div class="body"><small>02 / LUXURY EDITORIAL</small><h3>Luxury editorial</h3>
+          <p>Ivory, gold and elegant serif type, laid out like a fashion magazine.</p>
+          <p><b>Best for</b> salons, jewellers, boutiques, florists and fine dining.</p>
+          <div class="sw" aria-hidden="true"><i style="background:#f4efe6"></i><i style="background:#cdb38f"></i><i style="background:#1d1a16"></i></div>
+          <div class="acts"><a class="btn solid" href="index.html#quote" data-pick="Luxury editorial style">Pick this style</a><a class="btn ghost" href="assets/styles/editorial.webp" target="_blank" rel="noopener">Full design ↗</a></div></div>
+      </article>
+      <article class="sc">
+        <a class="shot" href="assets/styles/cozy.webp" target="_blank" rel="noopener" aria-label="Open the full Cozy and welcoming design"><img src="assets/styles/cozy.webp" alt="Cozy and welcoming style: warm cream and green homepage with rounded, friendly sections" loading="lazy"><span>03 / FULL PAGE</span></a>
+        <div class="body"><small>03 / COZY &amp; WELCOMING</small><h3>Cozy &amp; welcoming</h3>
+          <p>Warm cream, soft green and rounded shapes. Friendly, like walking into your shop.</p>
+          <p><b>Best for</b> cafés, bakeries, home businesses, clinics and tuition centres.</p>
+          <div class="sw" aria-hidden="true"><i style="background:#faf1e4"></i><i style="background:#2f5a3f"></i><i style="background:#e7b37a"></i></div>
+          <div class="acts"><a class="btn solid" href="index.html#quote" data-pick="Cozy & welcoming style">Pick this style</a><a class="btn ghost" href="assets/styles/cozy.webp" target="_blank" rel="noopener">Full design ↗</a></div></div>
+      </article>
+    </div>
+
+    <section class="own" aria-labelledby="ownH">
+      <div><p class="eyebrow">NONE OF THESE?</p><h3 id="ownH">Send me a website you love.</h3><p class="lede">Paste a link to any site whose look you like. I'll build yours in that spirit, for your business.</p></div>
+      <form id="ownF" novalidate>
+        <label class="sr" for="ownUrl">Link to a website you like</label>
+        <input id="ownUrl" inputmode="url" autocomplete="url" maxlength="300" placeholder="e.g. www.somecafe.com">
+        <button class="btn solid" type="submit">Add to my quote <span class="arr">→</span></button>
+        <p class="err" id="ownErr" role="alert"></p>
+      </form>
+    </section>
+  </div>
+</main>
+<script>
+  // choices travel to the quote form on the home page via sessionStorage (never the URL)
+  document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => {
+    sessionStorage.setItem('fw-look', a.dataset.pick); sessionStorage.removeItem('fw-ref');
+  }));
+  const f = document.getElementById('ownF'), u = document.getElementById('ownUrl'), er = document.getElementById('ownErr');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = u.value.trim();
+    if (!/^(https?:\/\/)?[^\s.\/]+(\.[^\s.\/]+)+(\/\S*)?$/i.test(v)) { er.textContent = 'Paste a website link, like www.somecafe.com'; u.focus(); return; }
+    sessionStorage.setItem('fw-look', 'Own link'); sessionStorage.setItem('fw-ref', v.slice(0, 300));
+    location.href = 'index.html#quote';
+  });
+  u.addEventListener('input', () => { er.textContent = ''; });
+</script>
+</body>
+</html>
