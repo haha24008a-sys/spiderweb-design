@@ -258,7 +258,14 @@ showQ(0);
 // style picked on styles.html arrives via sessionStorage
 {
   const look = sessionStorage.getItem('fw-look'), ref = sessionStorage.getItem('fw-ref');
-  const r = look && $$('[name=look]', qf).find(x => x.value === look);
+  let r = look && $$('[name=look]', qf).find(x => x.value === look);
+  // a design picked in library.html gets its own option at the front of the list
+  if (!r && look && look.includes(' demo: ')) {
+    const l = document.createElement('label'), img = sessionStorage.getItem('fw-look-img') || '';
+    l.innerHTML = `<input type="radio" name="look"><span>${/^assets\/library\/[\w-]+\.webp$/.test(img) ? `<img src="${img}" alt="">` : ''}<em></em></span>`;
+    r = l.querySelector('input'); r.value = look; l.querySelector('em').textContent = look.split(' demo: ')[1];
+    $('[name=look]', qf).closest('label').before(l);
+  }
   if (r) { r.checked = true; $('#qRefWrap').hidden = look !== 'Own link'; if (ref) $('#qRef').value = ref; }
 }
 // "Make mine like this" + plan buttons prefill the quote
