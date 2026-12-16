@@ -96,6 +96,20 @@ function onScroll() {
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
+// "Why a website": the big lines light up word by word as you scroll through them
+const whyBig = $('.why-big');
+if (whyBig) {
+  const ws = $$('span', whyBig);
+  const lightWhy = () => {
+    const r = whyBig.getBoundingClientRect();
+    const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.8 - r.top) / (r.height + innerHeight * 0.25)));
+    const n = Math.round(p * ws.length);
+    ws.forEach((w, i) => w.classList.toggle('lit', i < n));
+  };
+  addEventListener('scroll', lightWhy, { passive: true });
+  lightWhy();
+}
+
 // "What happens next": pin the section and slide the cards sideways with vertical scroll
 const hz = $('#next');
 if (hz) {
