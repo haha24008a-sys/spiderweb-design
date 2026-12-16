@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alex Tan — Design student (demo)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--fg:#f3f1ea;--mute:#9a988f;--lime:#dbe9bd;--line:#ffffff1f;--paper:#e9e8e1;--ink:#111}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.55 Archivo,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font:400 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase}
+.wrap{width:min(1344px,100% - 48px);margin-inline:auto}
+nav{display:flex;justify-content:space-between;align-items:center;height:83px}
+nav b{font-weight:900;font-size:22px;letter-spacing:-.01em}
+nav div{display:flex;gap:32px;font-size:14px}
+nav div a{text-decoration:none;opacity:.85}
+nav div a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--fg);border-radius:6px;padding:10px 14px;font-weight:600;font-size:14px;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.portrait{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:1344/420;background:#222}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:12px 16px;background:#000000b0;backdrop-filter:blur(6px)}
+.hi{font-weight:600;font-size:clamp(22px,2.6vw,36px);margin-top:18px}
+h1{font-weight:900;font-size:clamp(76px,16vw,232px);line-height:.86;letter-spacing:-.02em;color:var(--lime);text-transform:uppercase}
+.tag{text-align:right;font-weight:600;font-size:clamp(20px,2.4vw,32px);letter-spacing:-.01em;margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:18px;padding:18px 0 34px;color:var(--mute)}
+.row span:first-child{color:var(--lime)}
+.band{background:var(--lime);color:var(--ink)}
+.band .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:107px;gap:20px}
+.band p{font-weight:600;font-size:clamp(20px,2.2vw,30px);letter-spacing:-.01em;text-align:center}
+.band .mono:last-child{text-align:right}
+section{padding:84px 0}
+.label{color:var(--lime);margin-bottom:12px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:28px}
+.head h2{font-weight:900;font-size:clamp(44px,6.4vw,92px);line-height:.92;letter-spacing:-.01em;text-transform:uppercase}
+.head p{max-width:300px;color:var(--mute)}
+.list{list-style:none;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:44px 142px 1fr 320px 110px;gap:20px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);transition:background .25s}
+.list li:hover{background:#ffffff08}
+.list img{width:142px;height:72px;border-radius:4px;object-fit:cover}
+.list h3{font-weight:600;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.01em;transition:color .25s}
+.list li:hover h3,.list li.now h3{color:var(--lime)}
+.list li.now{background:#1a2015}
+.list p{color:var(--mute);font-size:15px}
+.list .mono{color:var(--mute);text-align:right;font-size:11px}
+.list li.now .mono{color:var(--lime)}
+.light{background:var(--paper);color:var(--ink)}
+.light .label{color:var(--ink)}
+.light .head p{color:#55544e}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.grid4 div{border-top:1px solid #11111140;padding-top:10px}
+.grid4 small{color:#6d6c66}
+.grid4 h3{font-weight:600;font-size:22px;margin:6px 0 10px}
+.grid4 li{list-style:none;color:#3a3935;font-size:15px;padding:4px 0}
+.grid4 ul{padding:0}
+.grid4 li::before{content:"+ "}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.steps div{border-top:1px solid var(--line);padding-top:12px}
+.steps h3{font-weight:600;font-size:26px}
+.steps p{color:var(--mute);margin-top:8px}
+.contact{background:#141a12}
+.contact h2{font-weight:900;font-size:clamp(52px,7.4vw,104px);line-height:.92;color:var(--lime);text-transform:uppercase;margin:12px 0 16px}
+.contact .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:40px;padding:22px 0 76px;color:var(--mute)}
+.demo{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;background:var(--lime);color:var(--ink);padding:10px 16px;border-radius:999px;font:500 12px/1 "JetBrains Mono",monospace;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px -8px #000}
+@media(max-width:900px){
+  nav div{display:none}
+  .portrait{aspect-ratio:4/3}
+  .portrait figcaption span:last-child{display:none}
+  .band .wrap{grid-template-columns:1fr;text-align:center;padding:24px 0}
+  .band .mono{display:none}
+  .head{flex-direction:column;align-items:start}
+  .list li{grid-template-columns:96px 1fr;gap:4px 14px;padding:12px 0}
+  .list li>span.mono:first-child,.list li>span.mono:last-child{display:none}
+  .list img{width:96px;height:56px;grid-row:span 2}
+  .grid4{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  section{padding:60px 0}
+}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}.row span:last-child{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><b>ALEX TAN</b><div><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div><a class="btn" href="#contact">Say hello ↗</a></nav>
+  <figure class="portrait"><img src="img/alex-hero.webp" alt="Alex Tan smiling at a desk in front of pinned chair sketches" fetchpriority="high"><figcaption class="mono"><span>Alex Tan &nbsp;/&nbsp; Student portfolio</span><span>Design &amp; creative coding</span></figcaption></figure>
+  <p class="hi">Hi, I’m</p>
+  <h1>Alex Tan</h1>
+  <p class="tag">Design student. Curious about the web.</p>
+  <div class="row mono"><span>↓ Scroll to explore the work</span><span>Class projects &amp; personal experiments</span></div>
+</div>
+
+<div class="band"><div class="wrap"><span class="mono">00 / About</span><p>One student. Many ways to make an entrance.</p><span class="mono">06 / 06</span></div></div>
+
+<section id="work">
+  <div class="wrap">
+    <p class="label mono">01 / Selected work</p>
+    <div class="head"><h2>Same brief.<br>Different moods.</h2><p>One website brief, designed six ways. Each one tries a different type, palette, imagery and pace.</p></div>
+    <ul class="list">
+      <li><span class="mono">01</span><img src="img/alex-p1.webp" alt="" loading="lazy"><h3>Cinematic</h3><p>Moody photography and dramatic reveals</p><span class="mono">Project 01</span></li>
+      <li><span class="mono">02</span><img src="img/alex-p2.webp" alt="" loading="lazy"><h3>Luxury editorial</h3><p>Refined serif type and sculptural imagery</p><span class="mono">Project 02</span></li>
+      <li><span class="mono">03</span><img src="img/alex-p3.webp" alt="" loading="lazy"><h3>Cozy &amp; welcoming</h3><p>Warm colours and a more relaxed pace</p><span class="mono">Project 03</span></li>
+      <li><span class="mono">04</span><img src="img/alex-p4.webp" alt="" loading="lazy"><h3>Bold poster</h3><p>Graphic blocks and oversized lettering</p><span class="mono">Project 04</span></li>
+      <li><span class="mono">05</span><img src="img/alex-p5.webp" alt="" loading="lazy"><h3>Digital studio</h3><p>A precise grid and a tech-forward tone</p><span class="mono">Project 05</span></li>
+      <li class="now"><span class="mono">06</span><img src="img/alex-p6.webp" alt="" loading="lazy"><h3>Type in motion</h3><p>Widescreen imagery and statement typography</p><span class="mono">This site</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="light" id="skills">
+  <div class="wrap">
+    <p class="label mono">02 / Skills</p>
+    <div class="head"><h2>Serious range.</h2><p>12 things I can design and build, from a first sketch to a working site.</p></div>
+    <div class="grid4">
+      <div><small class="mono">01 /</small><h3>Design &amp; motion</h3><ul><li>Visual identity</li><li>Responsive layouts</li><li>Scroll &amp; micro-interactions</li></ul></div>
+      <div><small class="mono">02 /</small><h3>Build</h3><ul><li>HTML, CSS &amp; JavaScript</li><li>React basics</li><li>Figma to code</li></ul></div>
+      <div><small class="mono">03 /</small><h3>Make &amp; draw</h3><ul><li>Product sketching</li><li>Model making</li><li>Photography</li></ul></div>
+      <div><small class="mono">04 /</small><h3>Tools</h3><ul><li>Figma &amp; Adobe CC</li><li>Blender</li><li>Git &amp; GitHub</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="label mono">03 / How I work</p>
+    <div class="steps">
+      <div><h3>01 / Discover</h3><p>I start with the mood, the people and the must-haves.</p></div>
+      <div><h3>02 / Design</h3><p>I shape the direction into a clickable prototype.</p></div>
+      <div><h3>03 / Build</h3><p>I bring it to life in code and test it on real phones.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="label mono">04 / Get in touch</p>
+    <h2>Make an entrance.</h2>
+    <p>Looking for a design internship in 2027. Happy to chat about projects too.</p>
+    <div class="links"><a class="btn" href="#">alex.tan@email.com</a><a class="btn" href="#">↓ CV (PDF)</a><a class="btn" href="#">Instagram</a></div>
+    <footer class="mono"><span>Alex Tan / Design student</span><span>06 / Type in motion</span></footer>
+  </div>
+</section>
+<a class="demo" href="../index.html#portfolio">Demo portfolio by Spiderweb Design ↗</a>
+</body>
+</html>
