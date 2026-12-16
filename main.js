@@ -334,11 +334,22 @@ function aoCalc() {
   $('#aoTotal').textContent = 'S$' + total;
   $('#aoSum').textContent = `${plan.value} plan` + (feats.length ? ' + ' + feats.join(', ') : '');
   qf.dataset.plan = plan.value; qf.dataset.addons = feats.join(', ') || '-'; qf.dataset.estimate = `from S$${total}`;
+  showPlan();
 }
+// the chosen plan shows as a card at the top of the quote form
+function showPlan() {
+  const p = qf.dataset.plan; $('#qPlan').hidden = !p; if (!p) return;
+  $('#qpDot').className = 'qp-dot m-' + p.toLowerCase();
+  $('#qpName').textContent = p + ' plan';
+  $('#qpAdd').textContent = qf.dataset.addons && qf.dataset.addons !== '-' ? ' + ' + qf.dataset.addons : '';
+  $('#qpEst').textContent = qf.dataset.estimate;
+}
+$('#qpX').addEventListener('click', () => { delete qf.dataset.plan; delete qf.dataset.addons; delete qf.dataset.estimate; showPlan(); });
 aoBox.addEventListener('change', aoCalc);
 $$('[data-step]', aoBox).forEach(b => b.addEventListener('click', () => { aoPages = Math.min(10, Math.max(0, aoPages + +b.dataset.step)); aoCalc(); }));
 $$('[data-plan]').forEach(a => a.addEventListener('click', () => { const r = $(`[name=aoplan][value="${a.dataset.plan}"]`, aoBox); if (r) r.checked = true; aoCalc(); }));
 aoCalc();
 $('#aoGo').addEventListener('click', aoCalc);
 delete qf.dataset.plan; delete qf.dataset.addons; delete qf.dataset.estimate; // only fill the quote once the visitor touches pricing
+showPlan();
 })();
