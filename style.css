@@ -528,3 +528,4 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 .why-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .why-end small{color:rgb(var(--mute));font:500 13px var(--mono)}
 @media(max-width:760px){.why-vs{grid-template-columns:1fr}}
+.why-end p.why-sub{font:400 18px/1.5 var(--sans);letter-spacing:0;color:rgb(var(--mute));max-width:46ch;margin-top:-6px}
