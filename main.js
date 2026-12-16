@@ -234,6 +234,13 @@ function valid() {
   }
   return '';
 }
+// portfolio visitors get portfolio features in the "what should it do" step
+function syncDoes() {
+  const pf = vals('type')[0] === 'Portfolio / personal';
+  $$('[data-k=does] .opts label', qf).forEach(l => { const hide = l.classList.contains('pf-opt') !== pf; l.hidden = hide; if (hide) l.firstElementChild.checked = false; });
+}
+qf.addEventListener('change', e => { if (e.target.name === 'type') syncDoes(); });
+syncDoes();
 qf.addEventListener('input', () => { err.textContent = ''; });
 qf.addEventListener('change', e => { // single-choice steps auto-advance
   const st = e.target.closest('.qstep');
@@ -352,7 +359,7 @@ $$('[data-plan]').forEach(a => a.addEventListener('click', () => { const r = $(`
 // portfolio tiers skip the add-ons builder: plan + price go straight into the quote
 $$('[data-pf]').forEach(a => a.addEventListener('click', () => {
   qf.dataset.plan = a.dataset.pf; qf.dataset.addons = '-'; qf.dataset.estimate = `from S$${a.dataset.price}`;
-  const t = $('[name=type][value="Portfolio / personal"]', qf); if (t) t.checked = true;
+  const t = $('[name=type][value="Portfolio / personal"]', qf); if (t) { t.checked = true; syncDoes(); }
   showPlan();
 }));
 aoCalc();
