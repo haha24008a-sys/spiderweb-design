@@ -143,89 +143,13 @@ const rail = $$('#rail a');
 const secIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) rail.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
 ['hero','work','services','lab','pricing','quote'].forEach(id => secIO.observe(document.getElementById(id)));
 
-/* ---------- touch versions of hover effects ---------- */
+/* ---------- touch versions of hover effects (button lab ones live in buttons.js) ---------- */
 document.addEventListener('pointerdown', e => {
   if (e.pointerType !== 'touch') return;
-  const el = e.target.closest('.tapfx, .wk');
+  const el = e.target.closest('.wk');
   if (!el) return;
   el.classList.add('tap'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('tap'), 900);
 });
-
-/* ---------- button lab ---------- */
-// 01 magnetic (fine pointers only; capped pull)
-if (fine && !reduce) $$('[data-mag]').forEach(b => {
-  const cell = b.parentElement, t = $('.t', b);
-  cell.addEventListener('pointermove', e => {
-    const r = b.getBoundingClientRect(), x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
-    b.style.transform = `translate(${clamp(x * .35, -22, 22)}px,${clamp(y * .35, -16, 16)}px)`;
-    t.style.transform = `translate(${clamp(x * .15, -8, 8)}px,${clamp(y * .15, -6, 6)}px)`;
-  });
-  cell.addEventListener('pointerleave', () => { b.style.transform = t.style.transform = ''; });
-});
-// 02 sticky cursor: a dot follows the pointer and snaps onto the button
-(() => {
-  const cell = $('#stickCell'), dot = $('#stickDot'), btn = $('#stickBtn');
-  if (!fine) { cell.classList.remove('cell-stick'); btn.style.cursor = 'pointer'; return; }
-  cell.addEventListener('pointermove', e => {
-    const c = cell.getBoundingClientRect(), r = btn.getBoundingClientRect();
-    const near = e.clientX > r.left - 24 && e.clientX < r.right + 24 && e.clientY > r.top - 20 && e.clientY < r.bottom + 20;
-    dot.classList.toggle('on', near);
-    if (near) {
-      const dx = (e.clientX - (r.left + r.width / 2)) * .12, dy = (e.clientY - (r.top + r.height / 2)) * .12;
-      Object.assign(dot.style, { width: r.width + 8 + 'px', height: r.height + 8 + 'px', left: r.left - c.left + r.width / 2 + dx + 'px', top: r.top - c.top + r.height / 2 + dy + 'px' });
-      btn.style.transform = `translate(${dx}px,${dy}px)`;
-    } else {
-      Object.assign(dot.style, { width: '14px', height: '14px', left: e.clientX - c.left + 'px', top: e.clientY - c.top + 'px' });
-      btn.style.transform = '';
-    }
-  });
-  cell.addEventListener('pointerleave', () => { btn.style.transform = ''; dot.classList.remove('on'); });
-})();
-// 03 liquid fill starts where the pointer enters
-$$('.b-liq').forEach(b => b.addEventListener('pointerenter', e => { const r = b.getBoundingClientRect(), i = $('i', b); i.style.left = e.clientX - r.left + 'px'; i.style.top = e.clientY - r.top + 'px'; }));
-// 07 text roll: each letter rolls with a small stagger
-$$('[data-roll]').forEach(w => { [...w.dataset.roll].forEach((c, i) => { const b = document.createElement('b'); b.textContent = c === ' ' ? ' ' : c; b.dataset.c = b.textContent; b.style.transitionDelay = i * 18 + 'ms'; w.append(b); }); w.parentElement.setAttribute('aria-label', w.dataset.roll); });
-// 08 ripple
-$$('[data-rip]').forEach(b => b.addEventListener('pointerdown', e => { const r = b.getBoundingClientRect(), s = document.createElement('span'); s.className = 'rp'; s.style.left = e.clientX - r.left + 'px'; s.style.top = e.clientY - r.top + 'px'; b.append(s); setTimeout(() => s.remove(), 700); }));
-// 13 confetti burst from the button
-$$('[data-conf]').forEach(b => b.addEventListener('click', () => {
-  const cell = b.parentElement, r = b.getBoundingClientRect(), c = cell.getBoundingClientRect();
-  const cols = [`rgb(${getComputedStyle(document.documentElement).getPropertyValue('--acc')})`, `rgb(${getComputedStyle(document.documentElement).getPropertyValue('--fg')})`, '#f2c14e', '#5dcaa5'];
-  for (let i = 0; i < 16; i++) {
-    const p = document.createElement('i'); p.className = 'cf'; p.style.background = cols[i % 4];
-    p.style.left = r.left - c.left + r.width / 2 + 'px'; p.style.top = r.top - c.top + r.height / 2 + 'px';
-    cell.append(p);
-    const a = Math.random() * Math.PI * 2, v = 50 + Math.random() * 60;
-    p.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 },
-      { transform: `translate(calc(-50% + ${Math.cos(a) * v}px), calc(-50% + ${Math.sin(a) * v + 30}px)) rotate(${Math.random() * 540}deg)`, opacity: 0 }],
-      { duration: 800 + Math.random() * 300, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => p.remove();
-  }
-}));
-// 14 hold to confirm: keep pressing for 1.2 s
-$$('[data-hold]').forEach(b => {
-  const label = $('span', b), txt = label.textContent; let tm;
-  const start = () => { if (b.classList.contains('done')) return; b.classList.add('holding'); tm = setTimeout(() => {
-    b.classList.remove('holding'); b.classList.add('done'); label.textContent = 'Booked ✓';
-    setTimeout(() => { b.classList.remove('done'); label.textContent = txt; }, 1800); }, 1200); };
-  const stop = () => { clearTimeout(tm); b.classList.remove('holding'); };
-  b.addEventListener('pointerdown', start); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stop));
-  b.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start(); } });
-  b.addEventListener('keyup', stop);
-});
-// 15 jelly squish
-$$('[data-jelly]').forEach(b => b.addEventListener('click', () => { b.classList.remove('jel'); void b.offsetWidth; b.classList.add('jel'); }));
-// 16 loading, then success
-$$('[data-load]').forEach(b => b.addEventListener('click', () => {
-  if (b.classList.contains('ld') || b.classList.contains('ok')) return;
-  b.classList.add('ld'); setTimeout(() => { b.classList.replace('ld', 'ok'); setTimeout(() => b.classList.remove('ok'), 1800); }, 1100);
-}));
-// 18 copy the WhatsApp number
-$$('[data-copy]').forEach(b => b.addEventListener('click', () => {
-  const label = $('span', b), num = '+' + CFG.phone;
-  navigator.clipboard?.writeText(num).catch(() => {});
-  label.textContent = 'Copied ✓'; b.classList.add('ok');
-  clearTimeout(b._t); b._t = setTimeout(() => { label.textContent = 'Copy number'; b.classList.remove('ok'); }, 1800);
-}));
 
 /* ---------- AI concierge ---------- */
 const log = $('#log'), form = $('#chatForm'), input = $('#chatIn');

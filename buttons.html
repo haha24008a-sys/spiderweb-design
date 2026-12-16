@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Button laboratory — Spiderweb Design</title>
+<meta name="description" content="28 interactive buttons you can try: morph, neon, slide to confirm, heart pop, liquid glass and more. Any of them can go on your website.">
+<meta name="theme-color" content="#0A0F1E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=32">
+<style>
+  .sp{padding:120px 0 80px}
+  .lab.full{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px}
+  .lab.full .cell{height:220px}
+  .lab.full .cell.in,.lab.full .cell{opacity:1;transform:none}
+  .back{font:500 13px var(--mono);color:rgb(var(--mute))}
+  .lab-end{margin-top:40px}
+  @media(max-width:1000px){.lab.full{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:420px){.lab.full .cell{height:200px}}
+</style>
+</head>
+<body data-mood="cin">
+<div class="scrib arrive" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M-15 8L115-2L-15 26L115 18L-15 46L115 38L-15 66L115 58L-15 86L115 78L-15 106L115 98"/></svg></div>
+<header class="top solid">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg class="lg-web" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.0 12.0L12.0 1.0M12.0 12.0L19.8 4.2M12.0 12.0L23.0 12.0M12.0 12.0L19.8 19.8M12.0 12.0L12.0 23.0M12.0 12.0L4.2 19.8M12.0 12.0L1.0 12.0M12.0 12.0L4.2 4.2M12.0 7.8Q13.2 9.1 15.0 9.0Q14.9 10.8 16.2 12.0Q14.9 13.2 15.0 15.0Q13.2 14.9 12.0 16.2Q10.8 14.9 9.0 15.0Q9.1 13.2 7.8 12.0Q9.1 10.8 9.0 9.0Q10.8 9.1 12.0 7.8M12.0 4.7Q14.1 6.9 17.1 6.9Q17.1 9.9 19.3 12.0Q17.1 14.1 17.1 17.1Q14.1 17.1 12.0 19.3Q9.9 17.1 6.9 17.1Q6.9 14.1 4.7 12.0Q6.9 9.9 6.9 6.9Q9.9 6.9 12.0 4.7M12.0 1.7Q15.0 4.8 19.3 4.7Q19.2 9.0 22.3 12.0Q19.2 15.0 19.3 19.3Q15.0 19.2 12.0 22.3Q9.0 19.2 4.7 19.3Q4.8 15.0 1.7 12.0Q4.8 9.0 4.7 4.7Q9.0 4.8 12.0 1.7" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>Spiderweb<span class="lg-d">&nbsp;Design</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html#work">Work</a><a href="styles.html">Styles</a><a href="buttons.html" aria-current="page">Button lab</a><a href="index.html#pricing">Pricing</a></nav>
+    <div class="top-r"><a class="btn solid" href="index.html#quote">Free quote <span class="arr">↗</span></a></div>
+  </div>
+</header>
+<main class="sp">
+  <div class="wrap">
+    <a class="back" href="index.html#lab">← Back to home</a>
+    <div class="sec-head" style="margin-top:24px"><div><p class="eyebrow">Button laboratory</p><h1 class="h2">28 buttons.<br>Go on, press them.</h1></div><p class="lede">Hover, tap, hold, slide and switch. Every one can go on your site. Like one? Put its number in your free quote.</p></div>
+    <div class="lab full">
+      <div class="cell rv"><small>01 Magnetic</small><button class="btn solid b-mag" data-mag><span class="t">Pull me</span></button></div>
+      <div class="cell cell-stick rv" id="stickCell"><small>02 Sticky cursor</small><span class="stick-dot" id="stickDot"></span><button class="btn b-stick" id="stickBtn">Grab me</button></div>
+      <div class="cell rv"><small>03 Liquid fill</small><button class="btn b-liq tapfx"><i></i>Pour in</button></div>
+      <div class="cell rv"><small>04 Border beam</small><button class="btn b-beam">Always on</button></div>
+      <div class="cell rv"><small>05 Press depth</small><button class="btn b-press tapfx">Press me</button></div>
+      <div class="cell rv"><small>06 Shimmer</small><button class="btn b-shim">Shiny CTA</button></div>
+      <div class="cell rv"><small>07 Text roll</small><button class="btn b-roll tapfx"><span class="rw" data-roll="Book a table"></span></button></div>
+      <div class="cell rv"><small>08 Ripple</small><button class="btn b-rip" data-rip>Tap ripple</button></div>
+      <div class="cell rv"><small>09 Slide arrow</small><button class="btn b-arrow tapfx">Order now<span class="ar" aria-hidden="true">→</span></button></div>
+      <div class="cell rv"><small>10 Underline draw</small><button class="btn b-line tapfx">Read the menu</button></div>
+      <div class="cell rv"><small>11 Glitch</small><button class="btn b-glitch tapfx"><span data-t="ENTER">ENTER</span></button></div>
+      <div class="cell rv"><small>12 Sliding doors</small><button class="btn b-doors tapfx">Come in</button></div>
+      <div class="cell rv"><small>13 Confetti</small><button class="btn b-conf" data-conf>Celebrate</button></div>
+      <div class="cell rv"><small>14 Hold to confirm</small><button class="btn b-hold" data-hold><i aria-hidden="true"></i><span>Hold to book</span></button></div>
+      <div class="cell rv"><small>15 Jelly</small><button class="btn b-jelly" data-jelly>Squish me</button></div>
+      <div class="cell rv"><small>16 Load to success</small><button class="btn b-load" data-load><span class="lt">Pay S$12</span><span class="sp" aria-hidden="true"></span><span class="ck">✓ Paid</span></button></div>
+      <div class="cell rv"><small>17 3D flip</small><button class="btn b-flip tapfx"><span class="fc"><span>Flip me</span><span aria-hidden="true">Hello there</span></span></button></div>
+      <div class="cell rv"><small>18 Copy</small><button class="btn b-copy" data-copy><span>Copy number</span></button></div>
+      <div class="cell rv"><small>19 Morph</small><button class="btn b-morph tapfx">Shape shift</button></div>
+      <div class="cell rv"><small>20 Neon pulse</small><button class="btn b-neon">Open late</button></div>
+      <div class="cell rv"><small>21 Slide to confirm</small><div class="slide" data-slide><span class="sl-t">Slide to pay</span><button class="knob" aria-label="Slide to pay, or press Enter">→</button></div></div>
+      <div class="cell rv"><small>22 Heart pop</small><button class="btn b-heart" data-heart aria-pressed="false"><span class="hrt" aria-hidden="true">♥</span><span class="hlab">Love it</span></button></div>
+      <div class="cell rv"><small>23 Grow to next screen</small><button class="btn b-grow" data-grow>Next step</button></div>
+      <div class="cell rv"><small>24 Copied tooltip</small><button class="btn b-copylink" data-copylink><span class="ic2" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Copy link<span class="tip" role="status">Copied!</span></button></div>
+      <div class="cell rv"><small>25 Disabled, with a reason</small><button class="btn b-why" data-why aria-disabled="true" aria-describedby="whyTip">Book now<span class="tip" id="whyTip">Pick a date first</span></button></div>
+      <div class="cell rv"><small>26 Bouncy switch</small><div class="swr"><button class="switch" data-switch role="switch" aria-checked="false" aria-label="Delivery"></button><span class="sw-t">Delivery off</span></div></div>
+      <div class="cell rv cell-plus"><small>27 Plus menu</small><div class="plus"><a class="pi" href="https://wa.me/6587311188">Chat</a><a class="pi" href="tel:+6587311188">Call</a><a class="pi" href="index.html#quote">Quote</a><button class="pm" data-plus aria-expanded="false" aria-label="More actions">+</button></div></div>
+      <div class="cell rv cell-glass"><small>28 Liquid glass</small><button class="btn b-glass tapfx">Reserve</button></div>
+    </div>
+    <div class="lab-more lab-end"><p>Want one of these on your site?<small>Tell me the number and I'll build it into your free demo.</small></p><a class="btn solid" href="index.html#quote">Get my free quote <span class="arr">↗</span></a></div>
+  </div>
+</main>
+<script src="config.js?v=11"></script>
+<script src="buttons.js?v=3"></script>
+<script src="spider.js?v=7" defer></script>
+</body>
+</html>
