@@ -466,7 +466,8 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 @media(max-width:600px){.qplan{flex-wrap:wrap}.qplan>div{flex-basis:calc(100% - 46px)}.qplan strong{margin-left:46px;margin-right:auto;font-size:16px}}
 
 /* portfolio sites section: 3 demos + 3 tiers */
-.pf-work{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pf-work{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.pf-work .wk h3{font-size:22px}
 .pf-work .badge-live::before{background:rgb(var(--acc))}
 .pf-price{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px}
 .pf-price .pc.hot{box-shadow:0 0 0 2px rgb(var(--acc))}
