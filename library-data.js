@@ -25,7 +25,8 @@ const D = [
   ['pf-ethan', 'portfolio', 'Student', 'Dark code style with projects, skills and a CV button.'],
   ['pf-nadia', 'portfolio', 'Writer', 'Cream paper, green serif and a list of published work.'],
   ['pf-alex', 'portfolio', 'Design student', 'A big portrait, huge lime type and a style index.'],
-  ['pf-ellis', 'portfolio', 'Photographer', 'Quiet serif type and big photos on warm paper.']
+  ['pf-ellis', 'portfolio', 'Photographer', 'Quiet serif type and big photos on warm paper.'],
+  ['pf-maya', 'portfolio', 'Doctor', 'Calm teal, credentials, experience and office hours.']
 ].map(([id, t, name, desc]) => ({ id, t, name, desc }));
 // live client sites (values match the quote form's existing look values)
 const LIVE = [

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maya Chen, MD — Family medicine (demo)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14262d;--body:#4b5a60;--teal:#155e67;--tint:#e8f1f1;--soft:#f4f7f7;--line:#dde5e6}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.6 Inter,system-ui,sans-serif;background:#fff;color:var(--ink)}
+a{color:inherit}
+.wrap{width:min(1256px,100% - 48px);margin-inline:auto}
+.lbl{font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:12px 19px;border-radius:6px;transition:background .2s}
+.btn:hover{background:#0f4b52}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+nav b{font-size:21px;font-weight:600;letter-spacing:-.01em}
+nav div{display:flex;gap:28px;font-size:15px}
+nav div a{text-decoration:none}
+nav div a:hover{color:var(--teal)}
+.intro{background:var(--tint)}
+.intro .wrap{display:grid;grid-template-columns:1fr 304px;gap:60px;align-items:center;padding:66px 0}
+.intro .wrap>div{max-width:565px}
+h1{font-size:clamp(40px,5vw,58px);line-height:1.15;font-weight:700;letter-spacing:-.025em;margin:14px 0 14px}
+.intro p{font-size:18px;color:var(--body);margin-bottom:18px}
+.photo{width:304px;height:286px;border-radius:6px;overflow:hidden;margin-right:58px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:30px 0}
+.facts small{display:block;color:var(--teal);font-weight:600;font-size:13px}
+.facts span{font-size:15px}
+section{padding:48px 0}
+section.alt{background:var(--soft)}
+h2{font-size:clamp(28px,3vw,34px);font-weight:700;letter-spacing:-.02em;margin-bottom:22px}
+.h2row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.h2row .lbl{font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{border:1px solid var(--line);border-radius:6px;padding:20px 20px 22px;background:#fff}
+.card h3{font-size:18px;font-weight:600;margin:8px 0 10px}
+.card p{font-size:13px;color:var(--body)}
+.alt .card{background:var(--soft)}
+.exp{border-top:1px solid var(--line);padding:0}
+.intro p.lbl{font-size:13px;color:var(--teal);margin:0}
+.exp li{list-style:none;display:grid;grid-template-columns:184px 1fr;gap:0;padding:20px 0;border-bottom:1px solid var(--line)}
+.exp ul{padding:0}
+.exp time{color:var(--teal);font-weight:600;font-size:14px;padding-top:2px}
+.exp h3{font-size:18px;font-weight:600}
+.exp b{display:block;font-size:14px;font-weight:600;margin:2px 0 6px}
+.exp p{font-size:14px;color:var(--body)}
+.care .card h3{margin-top:0}
+.care .card p{font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.cols h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.cols p{font-size:14px;color:var(--body)}
+.contact{background:var(--tint)}
+.contact .wrap{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:center}
+.contact h2{margin-bottom:6px}
+.phone{font-size:26px;font-weight:600;color:var(--teal);text-decoration:none;letter-spacing:-.01em}
+.contact p{font-size:15px;margin-top:8px}
+.contact p.m{color:var(--body);font-size:14px}
+.hours{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 18px 6px}
+.hours h3{font-size:16px;font-weight:600;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;font-size:14px;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hours div:last-child{border:0}
+footer{background:#18292f;color:#e6eef0;padding:24px 0 70px}
+footer .t{display:flex;justify-content:space-between;gap:20px;font-size:13px;padding-bottom:16px;border-bottom:1px solid #ffffff26}
+footer .t b{font-size:15px;font-weight:600}
+footer .t span{color:#b9c7ca;font-size:12px}
+footer p{font-size:13px;padding-top:16px}
+.demo{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;background:var(--teal);color:#fff;padding:10px 16px;border-radius:999px;font:500 12px/1 Inter,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px -8px #0005}
+@media(max-width:900px){
+  nav div{display:none}
+  nav .btn{font-size:13px;padding:9px 14px}
+  .lg{display:none}
+  .intro .wrap{grid-template-columns:1fr;gap:28px;padding:44px 0}
+  .photo{margin:0;width:200px;height:188px;order:-1}
+  .facts .wrap,.cards,.cols{grid-template-columns:1fr}
+  .exp li{grid-template-columns:1fr;gap:4px}
+  .contact .wrap{grid-template-columns:1fr}
+  .h2row{flex-direction:column;align-items:start;gap:0;margin-bottom:12px}
+  footer .t{flex-direction:column;gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap"><nav><b>Maya Chen, MD</b><div><a href="#credentials">Credentials</a><a href="#experience">Experience</a><a href="#visit">Plan your visit</a></div><a class="btn" href="#contact">Call<span class="lg"> for an appointment</span></a></nav></div>
+
+<header class="intro">
+  <div class="wrap">
+    <div>
+      <p class="lbl">Family medicine physician</p>
+      <h1>Maya Chen, MD</h1>
+      <p>I care for children, teens, and adults at Maple Lane Family Practice. I focus on preventive care, routine checkups, and helping patients manage ongoing health needs.</p>
+      <a class="btn" href="#contact">Call (503) 555-0148</a>
+    </div>
+    <div class="photo"><img src="img/maya-me.webp" alt="Portrait of Dr Maya Chen in a white coat" fetchpriority="high"></div>
+  </div>
+</header>
+
+<div class="facts"><div class="wrap">
+  <div><small>Specialty</small><span>Family medicine</span></div>
+  <div><small>In practice since</small><span>2019</span></div>
+  <div><small>Current practice</small><span>Maple Lane Family Practice</span></div>
+</div></div>
+
+<section id="credentials">
+  <div class="wrap">
+    <div class="h2row"><h2>Credentials</h2><span class="lbl">Fictional sample profile</span></div>
+    <div class="cards alt">
+      <div class="card" style="background:var(--soft)"><p class="lbl" style="font-size:11px">Medical degree</p><h3>Doctor of Medicine (MD)</h3><p>Westbridge School of Medicine · 2016</p></div>
+      <div class="card" style="background:var(--soft)"><p class="lbl" style="font-size:11px">Residency</p><h3>Family Medicine Residency</h3><p>Pinehaven Medical Center · 2016–2019</p></div>
+      <div class="card" style="background:var(--soft)"><p class="lbl" style="font-size:11px">Board certification</p><h3>Family Medicine</h3><p>American Board of Family Medicine · 2019</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="experience">
+  <div class="wrap">
+    <h2>Clinical experience</h2>
+    <ul class="exp">
+      <li><time>2022–Present</time><div><h3>Family Physician</h3><b>Maple Lane Family Practice</b><p>Provides preventive care, annual checkups, and ongoing follow-up for children, teens, and adults.</p></div></li>
+      <li><time>2019–2022</time><div><h3>Family Physician</h3><b>Brookfield Community Health Center</b><p>Provided outpatient primary care and coordinated follow-up with specialists and care teams.</p></div></li>
+      <li><time>2016–2019</time><div><h3>Family Medicine Resident</h3><b>Pinehaven Medical Center</b><p>Completed supervised training in outpatient primary care, pediatrics, and inpatient medicine.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="care">
+  <div class="wrap">
+    <h2>Areas of care</h2>
+    <div class="cards">
+      <div class="card"><h3>Routine care</h3><p>Annual checkups and general health visits.</p></div>
+      <div class="card"><h3>Preventive care</h3><p>Wellness visits, vaccinations, and screening discussions.</p></div>
+      <div class="card"><h3>Ongoing care</h3><p>Follow-up appointments and medication reviews.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="visit">
+  <div class="wrap">
+    <h2>Plan your visit</h2>
+    <div class="cols">
+      <div><h3>What to bring</h3><p>Photo ID, insurance card, and a list of your current medications.</p></div>
+      <div><h3>Insurance and billing</h3><p>Call the office before your visit to confirm whether your plan is accepted.</p></div>
+      <div><h3>Accessibility</h3><p>Call ahead if you need help with access, an interpreter, or another accommodation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Contact and office hours</h2>
+      <a class="phone" href="#">(503) 555-0148</a>
+      <p>24 Maple Lane, Suite 200</p>
+      <p class="m">Call to check new-patient availability, schedule, change, or cancel a visit.</p>
+    </div>
+    <div class="hours"><h3>Office hours</h3><div><span>Monday–Friday</span><span>8:30 am–5:00 pm</span></div><div><span>Saturday–Sunday</span><span>Closed</span></div></div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div class="t"><b>Maya Chen, MD &nbsp;·&nbsp; Family medicine</b><span>Portfolio demo · Fictional clinician, credentials, and contact details</span></div>
+  <p>For a medical emergency, call 911.</p>
+</div></footer>
+<a class="demo" href="../index.html#portfolio">Demo portfolio by Spiderweb Design ↗</a>
+</body>
+</html>
