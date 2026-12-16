@@ -1,6 +1,6 @@
 /* Spiderweb Design — one stylesheet. Mood colours are CSS vars set by main.js (hero scroll / mood picker). */
 :root{
-  --bg:18 20 25; --fg:244 239 232; --mute:169 163 154; --acc:236 138 111; --on-acc:18 20 25; --card:27 30 36;
+  --bg:10 15 30; --fg:228 240 246; --mute:150 168 182; --acc:236 138 111; --on-acc:10 15 30; --card:18 26 46;
   --line:rgb(var(--fg)/.14);
   --sans:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
   --f-cin:"Inter Tight",var(--sans); --f-edi:"Cormorant Garamond",Georgia,serif; --f-coz:"Fraunces",Georgia,serif;
@@ -61,7 +61,7 @@ section{position:relative}
 .hero-img{position:absolute;inset:0;clip-path:inset(var(--ct) var(--cr) var(--cb) var(--cl) round var(--cR));will-change:clip-path}
 .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .hero-img img:first-child{opacity:1}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgb(14 16 20/.92) 0%,rgb(14 16 20/.55) 45%,rgb(14 16 20/0) 75%);pointer-events:none}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgb(10 15 30/.92) 0%,rgb(10 15 30/.55) 45%,rgb(10 15 30/0) 75%);pointer-events:none}
 .hero-txt{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
 .hero-txt .eyebrow{margin-bottom:22px}
 .hl{position:relative;height:clamp(170px,21vw,300px);width:min(640px,100%)}
@@ -84,7 +84,7 @@ section{position:relative}
 .hello{display:inline-block;font:500 13px var(--sans);padding:6px 12px;border-radius:99px;background:rgb(var(--acc)/.16);color:rgb(var(--fg));margin-bottom:18px;width:max-content}
 @media(max-width:760px){
   .hero-txt{justify-content:flex-start;padding-top:110px}
-  .hero-shade{background:linear-gradient(180deg,rgb(14 16 20/.9) 0%,rgb(14 16 20/.5) 55%,rgb(14 16 20/.1) 100%)}
+  .hero-shade{background:linear-gradient(180deg,rgb(10 15 30/.9) 0%,rgb(10 15 30/.5) 55%,rgb(10 15 30/.1) 100%)}
   .hero-sub{font-size:15px;margin:14px 0 20px}
   .hl{height:clamp(130px,36vw,190px)}
   .hero-foot .mood-steps{display:none}
@@ -109,7 +109,7 @@ section{position:relative}
 .wk-row{display:flex;gap:16px;margin-top:10px;font-size:14px;font-weight:600}
 .wk-row a,.wk-row button{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .wk-row a:hover,.wk-row button:hover{text-decoration-color:currentColor}
-.badge-live{position:absolute;top:12px;left:12px;font:600 11px var(--mono);padding:5px 9px;border-radius:99px;background:rgb(14 16 20/.75);color:#f4efe8;display:flex;gap:6px;align-items:center;backdrop-filter:blur(6px)}
+.badge-live{position:absolute;top:12px;left:12px;font:600 11px var(--mono);padding:5px 9px;border-radius:99px;background:rgb(10 15 30/.75);color:#f4efe8;display:flex;gap:6px;align-items:center;backdrop-filter:blur(6px)}
 .badge-live::before{content:"";width:6px;height:6px;border-radius:50%;background:#5dcaa5}
 @media(max-width:760px){.work{grid-template-columns:1fr}}
 

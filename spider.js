@@ -26,7 +26,7 @@ function resize() {
 }
 
 // ---------- colours follow the current mood ----------
-let FG = '244 239 232', ACC = '236 138 111';
+let FG = '228 240 246', ACC = '236 138 111';
 function readColours() {
   const cs = getComputedStyle(root);
   FG = cs.getPropertyValue('--fg').trim() || FG; ACC = cs.getPropertyValue('--acc').trim() || ACC;
