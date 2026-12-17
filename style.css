@@ -690,3 +690,4 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 .logo .wm{font-size:1.35em;line-height:1}
 .ld-brand .fi-sp,.ld-brand .f-web{color:#FF6B4A}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.foot-big{font-family:var(--f-coz);font-optical-sizing:auto}
