@@ -361,6 +361,7 @@ $$('[data-plan]').forEach(a => a.addEventListener('click', () => { const r = $(`
 $$('[data-pf]').forEach(a => a.addEventListener('click', () => {
   qf.dataset.plan = a.dataset.pf; qf.dataset.addons = '-'; qf.dataset.estimate = a.dataset.est || `from S$${a.dataset.price}`;
   const t = $(`[name=type][value="${a.dataset.type ?? 'Portfolio / personal'}"]`, qf); if (t) { t.checked = true; syncDoes(); }
+  if (a.dataset.does) { const c = $(`[name=does][value="${a.dataset.does}"]`, qf); if (c) c.checked = true; }
   showPlan();
 }));
 aoCalc();
