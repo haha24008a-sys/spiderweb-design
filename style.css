@@ -705,3 +705,5 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 .au .au-msg{margin-top:auto;padding:10px 12px;border-radius:12px 12px 12px 4px;background:rgb(var(--bg));color:rgb(var(--fg));font-size:14px}
 @media(max-width:1000px){.au-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.au-flow{grid-template-columns:1fr}}
+/* desktop: show the whole (near-square) hero photo on the right instead of cropping it wide */
+@media(min-width:761px){.hero-img img{left:auto;width:auto;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%);mask-image:linear-gradient(90deg,transparent,#000 28%)}}
