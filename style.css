@@ -695,3 +695,13 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 .logo{flex-direction:column;align-items:flex-start;gap:3px}
 .logo .lg-d{font-size:.5em;font-weight:500;letter-spacing:.04em;opacity:.75;line-height:1}
 .ld-brand .logo{align-items:center}
+
+/* Spiderweb Automation: four jobs it takes off your plate */
+.au-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.au{background:rgb(var(--card));border-radius:calc(var(--rad) * 2);padding:24px;display:flex;flex-direction:column;gap:10px}
+.au small{font:500 12px/1 ui-monospace,monospace;color:rgb(var(--mute))}
+.au h3{margin:0;font:600 22px/1.15 var(--display)}
+.au p{margin:0;color:rgb(var(--mute));line-height:1.5}
+.au .au-msg{margin-top:auto;padding:10px 12px;border-radius:12px 12px 12px 4px;background:rgb(var(--bg));color:rgb(var(--fg));font-size:14px}
+@media(max-width:1000px){.au-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.au-flow{grid-template-columns:1fr}}

@@ -359,8 +359,8 @@ $$('[data-step]', aoBox).forEach(b => b.addEventListener('click', () => { aoPage
 $$('[data-plan]').forEach(a => a.addEventListener('click', () => { const r = $(`[name=aoplan][value="${a.dataset.plan}"]`, aoBox); if (r) r.checked = true; aoCalc(); }));
 // portfolio tiers skip the add-ons builder: plan + price go straight into the quote
 $$('[data-pf]').forEach(a => a.addEventListener('click', () => {
-  qf.dataset.plan = a.dataset.pf; qf.dataset.addons = '-'; qf.dataset.estimate = `from S$${a.dataset.price}`;
-  const t = $('[name=type][value="Portfolio / personal"]', qf); if (t) { t.checked = true; syncDoes(); }
+  qf.dataset.plan = a.dataset.pf; qf.dataset.addons = '-'; qf.dataset.estimate = a.dataset.est || `from S$${a.dataset.price}`;
+  const t = $(`[name=type][value="${a.dataset.type ?? 'Portfolio / personal'}"]`, qf); if (t) { t.checked = true; syncDoes(); }
   showPlan();
 }));
 aoCalc();
