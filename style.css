@@ -691,3 +691,7 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 .ld-brand .fi-sp,.ld-brand .f-web{color:#FF6B4A}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .foot-big{font-family:var(--f-coz);font-optical-sizing:auto}
+/* "Design" sits small under the wordmark */
+.logo{flex-direction:column;align-items:flex-start;gap:3px}
+.logo .lg-d{font-size:.5em;font-weight:500;letter-spacing:.04em;opacity:.75;line-height:1}
+.ld-brand .logo{align-items:center}
