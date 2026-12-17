@@ -171,15 +171,4 @@ $$('[data-plus]').forEach(b => {
 
 // 28 liquid glass is CSS only
 
-// scribble transition: links marked data-scribble get covered by a scribble before the next page loads;
-// the Button laboratory page starts covered and the scribble draws away (pure CSS, see .scrib)
-const SCRIB = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-15 8L115-2L-15 26L115 18L-15 46L115 38L-15 66L115 58L-15 86L115 78L-15 106L115 98"/></svg>';
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[data-scribble]');
-  if (!a || reduce || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-  e.preventDefault();
-  const o = document.createElement('div'); o.className = 'scrib leave'; o.innerHTML = SCRIB; document.body.append(o);
-  setTimeout(() => { location.href = a.href; }, 620);
-});
-addEventListener('pageshow', e => { if (e.persisted) $$('.scrib.leave').forEach(o => o.remove()); });
 })();
