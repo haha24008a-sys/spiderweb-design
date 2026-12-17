@@ -746,3 +746,12 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 @keyframes qtItem{from{opacity:0;transform:translateX(16px)}}
 @media(max-width:560px){.qt-btn{padding:0 10px}.qt-btn{font-size:0;gap:0}.qt-bars{margin:0}}
 @media(prefers-reduced-motion:reduce){.qt[open],.qt-list li,.qt::backdrop{animation:none}}
+/* looser display type: less negative tracking, a touch more space between words */
+.hl>*{letter-spacing:-.03em;word-spacing:.06em}
+.hl .h-edi{letter-spacing:-.015em}
+.hl .h-coz{letter-spacing:-.03em}
+.h2{letter-spacing:-.02em;word-spacing:.05em}
+.why-big p{letter-spacing:-.012em;word-spacing:.05em}
+.why-end p,.cmp h3,.au h3,.qt-list a{word-spacing:.04em}
+.foot-big{letter-spacing:-.035em}
+.wm{letter-spacing:-.035em}
