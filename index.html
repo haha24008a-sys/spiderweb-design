@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero-cinematic.webp">
-<link rel="stylesheet" href="style.css?v=43">
+<link rel="stylesheet" href="style.css?v=44">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Spiderweb Design","description":"Independent web design studio in Singapore","areaServed":"SG","telephone":"+6587311188","email":"haha24008a@gmail.com","priceRange":"S$$"}</script>
 <script src="scrib.js?v=1"></script>
 </head>
@@ -39,6 +39,7 @@
         <button data-set="coz" aria-pressed="false" title="Cozy"><i style="background:#B0532F"></i></button>
       </div>
       
+      <button class="qt-btn" type="button" id="qtOpen" aria-haspopup="dialog" aria-controls="qt"><span class="qt-bars" aria-hidden="true"><i></i><i></i></span>Menu</button>
       <a class="btn solid" href="#quote">Free quote <span class="arr">↗</span></a>
     </div>
   </div>
@@ -57,6 +58,13 @@
   <a href="#quote"><span>Free quote</span><i></i></a>
 </nav>
 
+<dialog class="qt" id="qt" aria-label="Quick travel">
+  <div class="qt-top"><p class="eyebrow">Quick travel</p><button class="qt-x" type="button" id="qtClose" aria-label="Close">×</button></div>
+  <ol class="qt-list"><li><a href="#why"><small>01</small>Why a website</a></li><li><a href="#work"><small>02</small>Selected work</a></li><li><a href="#services"><small>03</small>What I can do</a></li><li><a href="#lab"><small>04</small>Button lab</a></li><li><a href="#pricing"><small>05</small>Pricing</a></li><li><a href="#portfolio"><small>06</small>Portfolio sites</a></li><li><a href="#automation"><small>07</small>Spiderweb Automation</a></li><li><a href="#next"><small>08</small>What happens next</a></li><li><a href="#quote"><small>09</small>Free quote</a></li></ol>
+  <p class="qt-h">Pages</p>
+  <ul class="qt-pages"><li><a href="styles.html">Styles</a></li><li><a href="buttons.html">Button laboratory</a></li><li><a href="library.html">Design library</a></li></ul>
+  <a class="btn solid qt-cta" href="https://wa.me/6587311188" target="_blank" rel="noopener">Chat on WhatsApp <span class="arr">↗</span></a>
+</dialog>
 <main>
 <!-- HERO: scroll changes the mood -->
 <section class="hero" id="hero" style="scroll-snap-align:start">
@@ -381,7 +389,7 @@
 </div>
 <script src="config.js?v=11"></script>
 <script src="library-data.js?v=6"></script>
-<script src="main.js?v=35"></script>
+<script src="main.js?v=36"></script>
 <script src="buttons.js?v=4"></script>
 <script src="spider.js?v=7" defer></script>
 </body>

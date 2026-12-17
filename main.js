@@ -402,3 +402,13 @@ document.addEventListener('click', e => {
   }), { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('main > section[id]').forEach(s => io.observe(s));
 })();
+
+// quick travel: a panel that drops in from the right with every section and page
+(() => {
+  const qt = document.getElementById('qt'); if (!qt) return;
+  const open = document.getElementById('qtOpen');
+  open.addEventListener('click', () => { qt.showModal(); open.setAttribute('aria-expanded', 'true'); });
+  qt.addEventListener('close', () => open.setAttribute('aria-expanded', 'false'));
+  document.getElementById('qtClose').addEventListener('click', () => qt.close());
+  qt.addEventListener('click', e => { if (e.target === qt || e.target.closest('a')) qt.close(); }); // backdrop or any link
+})();
