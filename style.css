@@ -755,3 +755,8 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 .why-end p,.cmp h3,.au h3,.qt-list a{word-spacing:.04em}
 .foot-big{letter-spacing:-.035em}
 .wm{letter-spacing:-.035em}
+
+/* consent + AI note */
+.consent{margin:14px 0 0;font-size:13px;color:rgb(var(--mute));line-height:1.5}
+.consent a,.cd-note a{color:inherit}
+.cd-note{margin:0;padding:8px 16px;font-size:12px;color:rgb(var(--mute));border-top:1px solid rgb(var(--fg)/.08)}

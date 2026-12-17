@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /portal.html
+Disallow: /supabase/
+
+Sitemap: https://haha24008a-sys.github.io/spiderweb-design/sitemap.xml
