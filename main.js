@@ -385,3 +385,20 @@ document.addEventListener('click', e => {
   navigator.clipboard?.writeText(to).catch(() => {});
   toast(`Opening Gmail. Address copied: ${to}`);
 });
+
+// nav ink: a small accent line that travels to the hovered link, and rests under the section in view
+(() => {
+  const nav = document.querySelector('.nav'); if (!nav) return;
+  const ink = document.createElement('i'); ink.className = 'nav-ink'; ink.setAttribute('aria-hidden', 'true'); nav.append(ink);
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  let cur = null;
+  const go = a => { ink.style.opacity = a ? 1 : 0; if (a) ink.style.transform = `translateX(${a.offsetLeft}px) scaleX(${a.offsetWidth})`; };
+  nav.addEventListener('mouseover', e => { const a = e.target.closest('a'); if (a) go(a); });
+  nav.addEventListener('mouseleave', () => go(cur));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    cur = links.find(a => a.getAttribute('href') === '#' + e.target.id) || null;
+    if (!nav.matches(':hover')) go(cur);
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main > section[id]').forEach(s => io.observe(s));
+})();
