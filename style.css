@@ -707,3 +707,15 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 @media(max-width:560px){.au-flow{grid-template-columns:1fr}}
 /* desktop: show the whole (near-square) hero photo on the right instead of cropping it wide */
 @media(min-width:761px){.hero-img img{left:auto;width:auto;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%);mask-image:linear-gradient(90deg,transparent,#000 28%)}}
+
+/* Why: website vs link page vs store/ordering app */
+.cmp{margin:72px 0 0}
+.cmp h3{font:600 clamp(24px,3vw,34px)/1.15 var(--display);margin:0 0 10px;letter-spacing:-.02em}
+.cmp-wrap{overflow-x:auto;margin-top:24px;border-radius:calc(var(--rad) * 2);background:rgb(var(--card))}
+.cmp table{width:100%;min-width:620px;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:14px 16px;text-align:left;border-bottom:1px solid rgb(var(--fg)/.08);color:rgb(var(--mute))}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font:500 12px/1.2 ui-monospace,monospace;color:rgb(var(--mute))}
+.cmp tbody th{color:rgb(var(--fg));font-weight:500}
+.cmp .y,.cmp thead th:last-child{color:rgb(var(--fg));font-weight:600;background:rgb(var(--acc)/.08)}
+.cmp-note{margin:14px 0 0;font-size:14px;color:rgb(var(--mute))}
