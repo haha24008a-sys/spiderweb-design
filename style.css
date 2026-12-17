@@ -671,7 +671,10 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 /* loading screen: spider drops and weaves a web (shown once per tab) */
 #loader{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:22px;background:#0A0F1E;color:#E4F0F6;overflow:hidden;transition:opacity .5s ease,visibility .5s}
 #loader.out{opacity:0;visibility:hidden}
-#loader p{margin:0;font:500 13px/1 ui-monospace,monospace;letter-spacing:.08em;opacity:0;animation:ldIn .4s 1.5s forwards}
+.ld-brand{display:grid;justify-items:center;gap:10px;opacity:0;transform:translateY(6px);animation:ldIn .5s 1.3s forwards}
+.ld-brand .logo{font-size:clamp(26px,6vw,34px)}
+.ld-brand .lg-web{width:1.1em;height:1.1em;color:#FF6B4A}
+.ld-brand small{font:500 12px/1 ui-monospace,monospace;letter-spacing:.06em;opacity:.6}
 .ld-box{position:relative;width:min(260px,64vw);aspect-ratio:1}
 .ld-web{width:100%;height:100%;overflow:visible}
 .ld-web path{fill:none;stroke:currentColor;stroke-width:.35;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ldDraw .45s var(--d) ease-out forwards}
@@ -680,4 +683,5 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 @keyframes ldDraw{to{stroke-dashoffset:0}}
 @keyframes ldDrop{from{transform:translateY(-60vh)}to{transform:none}}
 @keyframes ldBob{50%{transform:translateY(4px)}}
-@keyframes ldIn{to{opacity:.7}}
+@keyframes ldIn{to{opacity:1;transform:none}}
+.ld-brand .lg-d{display:inline!important}
