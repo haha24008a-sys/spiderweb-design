@@ -720,10 +720,6 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 .cmp .y,.cmp thead th:last-child{color:rgb(var(--fg));font-weight:600;background:rgb(var(--acc)/.08)}
 .cmp-note{margin:14px 0 0;font-size:14px;color:rgb(var(--mute))}
 
-/* nav ink line (1px wide, scaled to the link width so only transform animates) */
-.nav{position:relative}
-.nav-ink{position:absolute;left:0;bottom:-8px;width:1px;height:2px;background:rgb(var(--acc));transform-origin:0 0;opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s}
-@media(prefers-reduced-motion:reduce){.nav-ink{transition:opacity .2s}}
 
 /* quick travel: Menu button + right-side drop-in panel */
 .qt-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid rgb(var(--fg)/.15);border-radius:var(--rb);background:transparent;color:inherit;font:500 14px var(--sans);cursor:pointer}
