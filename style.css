@@ -776,3 +776,7 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 /* mobile fixes: long email wraps, floating chat bar never hides the end of the page */
 .contact a span{min-width:0;overflow-wrap:anywhere}
 @media(max-width:600px){body{padding-bottom:84px}}
+
+/* hero: headline box fits its two lines, so the sub sits right under it */
+@media(min-width:761px){.hl{height:calc(clamp(54px,7.6vw,120px)*2.3)}.hero-sub{margin-top:14px}}
+.why-vs{align-items:start}
