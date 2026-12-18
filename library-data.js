@@ -31,7 +31,6 @@ const D = [
 // live client sites (values match the quote form's existing look values)
 const LIVE = [
   ['Jia Li Coffee', 'Clean and classic', 'assets/work/jiali.webp', 'Jia Li Coffee Roaster, live'],
-  ['Inori', 'Bold and elegant', 'assets/work/inori.webp', 'Inori, live demo'],
   ['Northline Barbers', 'Dark and cinematic', 'assets/work/barber.webp', 'Northline Barbers, live demo'],
   ['Maison Lune', 'Soft and luxe', 'assets/work/salon.webp', 'Maison Lune Hair, live demo']
 ].map(([value, name, img, desc]) => ({ value, name, img, desc, t: 'live' }));
