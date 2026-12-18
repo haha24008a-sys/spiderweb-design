@@ -53,7 +53,7 @@ function setVars(p) {
     shownMood = n; const m = MOODS[n];
     body.dataset.mood = m.k; root.setProperty('--display', m.font);
     root.setProperty('--rad', m.rad + 'px'); root.setProperty('--rb', m.rb + 'px');
-    $('#logo').innerHTML = m.logo; $('#eyebrow').textContent = m.eyebrow; meta.content = m.theme;
+    $('#logo').innerHTML = m.logo; meta.content = m.theme;
     $$('.moods button').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.set === m.k));
     steps.forEach((s, j) => s.classList.toggle('on', j === n));
   }
