@@ -6,7 +6,7 @@ import Anthropic from "npm:@anthropic-ai/sdk";
 const client = new Anthropic(); // reads ANTHROPIC_API_KEY from the function's secrets
 
 // Allowed site origins. Add your custom domain once it is live.
-const ORIGINS = ["https://haha24008a-sys.github.io", "http://localhost:5190"];
+const ORIGINS = ["https://www.spiderwebdesignsg.com", "https://spiderwebdesignsg.com", "https://haha24008a-sys.github.io", "http://localhost:5190"];
 
 const SYSTEM = `You are the website concierge for Spiderweb Design, an independent web design studio in Singapore run by Haziq.
 Answer visitors' questions in 1-3 short, friendly sentences. Plain text only, no markdown, no lists.
