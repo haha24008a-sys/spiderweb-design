@@ -358,16 +358,19 @@ aoBox.addEventListener('change', aoCalc);
 $$('[data-step]', aoBox).forEach(b => b.addEventListener('click', () => { aoPages = Math.min(10, Math.max(0, aoPages + +b.dataset.step)); aoCalc(); }));
 $$('[data-plan]').forEach(a => a.addEventListener('click', () => { const r = $(`[name=aoplan][value="${a.dataset.plan}"]`, aoBox); if (r) r.checked = true; aoCalc(); }));
 // portfolio tiers skip the add-ons builder: plan + price go straight into the quote
-$$('[data-pf]').forEach(a => a.addEventListener('click', () => {
+function pfApply() { const a = this;
   qf.dataset.plan = a.dataset.pf; qf.dataset.addons = '-'; qf.dataset.estimate = a.dataset.est || `from S$${a.dataset.price}`;
   const t = $(`[name=type][value="${a.dataset.type ?? 'Portfolio / personal'}"]`, qf); if (t) { t.checked = true; syncDoes(); }
   if (a.dataset.does) { const c = $(`[name=does][value="${a.dataset.does}"]`, qf); if (c) c.checked = true; }
   showPlan();
-}));
+}
+$$('[data-pf]').forEach(a => a.addEventListener('click', pfApply));
 aoCalc();
 $('#aoGo').addEventListener('click', aoCalc);
 delete qf.dataset.plan; delete qf.dataset.addons; delete qf.dataset.estimate; // only fill the quote once the visitor touches pricing
 showPlan();
+// plan picked on portfolios.html / automation.html
+{ const pf = JSON.parse(sessionStorage.getItem('fw-pf') || 'null'); if (pf) { sessionStorage.removeItem('fw-pf'); const a = document.createElement('a'); Object.assign(a.dataset, pf); pfApply.call(a); } }
 })();
 
 // mailto does nothing on computers with no mail app: open Gmail compose there instead, and copy the address
@@ -396,3 +399,6 @@ document.addEventListener('click', e => {
   document.getElementById('qtClose').addEventListener('click', () => qt.close());
   qt.addEventListener('click', e => { if (e.target === qt || e.target.closest('a')) qt.close(); }); // backdrop or any link
 })();
+
+// arriving from another page with #quote etc.: jump there once layout has settled
+if (location.hash.length > 1) addEventListener('load', () => { const t = document.getElementById(location.hash.slice(1)); let n = 0; const go = () => { if (!t || n++ > 20) return; const y = t.getBoundingClientRect().top; if (Math.abs(y) > 40) { scrollTo({ top: y + scrollY, behavior: 'instant' }); setTimeout(go, 120); } }; setTimeout(go, 60); });

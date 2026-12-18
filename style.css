@@ -762,3 +762,17 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 .cd-note{margin:0;padding:8px 16px;font-size:12px;color:rgb(var(--mute));border-top:1px solid rgb(var(--fg)/.08)}
 
 .au-note{margin:20px 0 0;font-size:13px;color:rgb(var(--mute));max-width:70ch}
+
+/* more services teaser */
+.more-sec{min-height:auto}
+.more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+.more{display:flex;flex-direction:column;gap:8px;padding:28px;border-radius:var(--rad);background:rgb(var(--card));border:1px solid rgb(var(--fg)/.08);text-decoration:none;color:inherit;transition:border-color .3s,transform .3s}
+.more:hover{border-color:rgb(var(--fg)/.24);transform:translateY(-3px)}
+.more small{font:500 12px var(--mono);color:rgb(var(--mute))}
+.more h3{font:600 28px/1.15 var(--display);margin:0}
+.more p{margin:0;color:rgb(var(--mute));line-height:1.55}
+.more span{margin-top:auto;padding-top:12px;font-weight:600}
+@media(max-width:760px){.more-grid{grid-template-columns:1fr}}
+/* mobile fixes: long email wraps, floating chat bar never hides the end of the page */
+.contact a span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){body{padding-bottom:84px}}
