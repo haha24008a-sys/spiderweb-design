@@ -780,6 +780,3 @@ a.ul{text-decoration:underline;text-underline-offset:3px;color:rgb(var(--acc))}
 /* hero: headline box fits its two lines, so the sub sits right under it */
 @media(min-width:761px){.hl{height:calc(clamp(54px,7.6vw,120px)*2.3)}.hero-sub{margin-top:14px}}
 .why-vs{align-items:start}
-/* phone fixes: header fits 360px, work links are full-size tap targets */
-@media(max-width:600px){.wk-row a,.wk-row button{min-height:40px;display:inline-flex;align-items:center}.wk-row{margin-top:4px}}
-@media(max-width:380px){.top-r{gap:6px}.top .btn{padding:0 12px;font-size:13px}.cd-bar{gap:4px}}
