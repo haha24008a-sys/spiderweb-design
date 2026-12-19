@@ -141,7 +141,7 @@ const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; rv.observe(el); });
 const rail = $$('#rail a');
 const secIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) rail.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-['hero','work','services','lab','pricing','quote'].forEach(id => secIO.observe(document.getElementById(id)));
+rail.forEach(a => { const s = document.getElementById(a.hash.slice(1)); if (s) secIO.observe(s); });
 
 /* ---------- touch versions of hover effects (button lab ones live in buttons.js) ---------- */
 document.addEventListener('pointerdown', e => {
