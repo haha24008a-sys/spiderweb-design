@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Restaurant Growth System — Spiderweb Design</title>
+<meta name="description" content="A QR sign-up, guest CRM and SMS campaigns for Singapore restaurants. Guests join for a free appetizer, then you text them on slow days to fill empty seats. S$350/month.">
+<meta name="theme-color" content="#0A0F1E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=51c">
+<link rel="canonical" href="https://www.spiderwebdesignsg.com/crm.html">
+<style>
+.sub{padding-top:96px}.sub .sec{scroll-snap-align:none;min-height:auto;padding:40px 0 60px}.sub .rv{opacity:1;transform:none}
+.cr-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:36px}
+.cr-hero .h2{font-size:clamp(40px,6vw,76px)}
+.cr-price{font:600 15px var(--mono);color:rgb(var(--acc))}
+.cr{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}
+.cr-lab{font:500 12px var(--mono);color:rgb(var(--mute));margin:0 0 10px}
+/* guest phone */
+.ph{position:sticky;top:96px;border-radius:36px;padding:14px;background:#05070f;box-shadow:inset 0 0 0 1px var(--line),0 40px 80px -40px #000}
+.ph-in{border-radius:26px;background:#f6f2ea;color:#1b1b1b;min-height:560px;padding:22px 18px;display:flex;flex-direction:column;overflow:hidden}
+.ph-in h3{font:600 24px/1.1 "Fraunces",serif;margin:0 0 6px}
+.ph-in p{font-size:14px;color:#555;margin:0 0 14px}
+.tent{margin:auto 0;text-align:center;padding:22px 16px;border-radius:18px;background:#1b1b1b;color:#f6f2ea}
+.tent small{font:500 11px var(--mono);color:#e8a27f}
+.tent b{display:block;font:600 26px/1.1 "Fraunces",serif;margin:8px 0 14px}
+.qr{width:132px;height:132px;margin:0 auto 14px;background:#fff;border-radius:10px;padding:10px}
+.ph .btn{width:100%;justify-content:center}
+.pf label{display:block;font-size:13px;font-weight:600;margin:0 0 4px}
+.pf input[type=text],.pf input[type=tel],.pf select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #d9d3c7;background:#fff;font:15px var(--sans);color:#1b1b1b;margin-bottom:12px}
+.pf .ck{display:flex;gap:8px;font-size:12px;font-weight:400;color:#555;margin:4px 0 14px;align-items:flex-start}
+.pf .err{color:#b3261e;font-size:13px;min-height:18px;margin:0}
+.sms{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.sms p{margin:0;background:#e9e4da;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14px;color:#1b1b1b;animation:pop .4s var(--ease)}
+.sms small{font:500 11px var(--mono);color:#888}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+/* dashboard */
+.db{border-radius:20px;background:rgb(var(--card));box-shadow:inset 0 0 0 1px var(--line);padding:22px;display:grid;gap:22px}
+.db-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.db-top b{font:600 18px var(--display)}
+.db-top small{font:500 12px var(--mono);color:rgb(var(--mute))}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi div{padding:14px;border-radius:14px;background:rgb(var(--bg));box-shadow:inset 0 0 0 1px var(--line)}
+.kpi small{display:block;font-size:12px;color:rgb(var(--mute))}
+.kpi strong{font:600 28px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.kpi .up{color:rgb(var(--acc))}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font:500 12px var(--mono);color:rgb(var(--mute));padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tbl tr.new td{animation:flash 2.4s var(--ease)}
+@keyframes flash{0%{background:rgb(var(--acc)/.28)}100%{background:transparent}}
+.tag{font:500 11px var(--mono);padding:3px 8px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);color:rgb(var(--mute));white-space:nowrap}
+.camp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.cchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cchips button{padding:8px 12px;border-radius:99px;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line);color:rgb(var(--mute))}
+.cchips button[aria-pressed=true]{background:rgb(var(--fg));color:rgb(var(--bg))}
+.msg{padding:14px;border-radius:14px;background:rgb(var(--bg));box-shadow:inset 0 0 0 1px var(--line);font-size:14px;margin-bottom:12px}
+.msg small{display:block;font:500 11px var(--mono);color:rgb(var(--acc));margin-bottom:6px}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;width:0;background:rgb(var(--acc));transition:width .3s linear}
+.floor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px;border-radius:14px;background:rgb(var(--bg));box-shadow:inset 0 0 0 1px var(--line)}
+.tb{display:grid;grid-template-columns:repeat(2,14px);gap:6px;justify-content:center;padding:10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.tb i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgb(var(--mute)/.6);transition:background-color .4s,box-shadow .4s}
+.tb i.on{background:rgb(var(--acc));box-shadow:none}
+.fl-top{display:flex;justify-content:space-between;font-size:13px;color:rgb(var(--mute));margin-bottom:10px}
+.fl-top b{color:rgb(var(--fg));font-variant-numeric:tabular-nums}
+.gains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gains div{border-top:1px solid var(--line);padding-top:16px}
+.gains h3{font:600 20px var(--display);margin:0 0 6px}
+.gains p{color:rgb(var(--mute));font-size:15px;margin:0}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding:32px;border-radius:24px;background:rgb(var(--card));box-shadow:inset 0 0 0 1px var(--line)}
+.offer .amt{font:600 56px/1 var(--display)}
+.offer .amt span{font-size:18px;color:rgb(var(--mute))}
+.offer ul{margin:0;padding:0;list-style:none}
+.offer li{padding:7px 0;display:flex;gap:10px;color:rgb(var(--mute))}
+.offer li::before{content:"✓";color:rgb(var(--acc))}
+.fine{font-size:13px;color:rgb(var(--mute));margin-top:14px}
+@media (max-width:980px){.cr{grid-template-columns:minmax(0,1fr)}.ph{position:static;max-width:380px;margin:0 auto}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.camp,.offer,.cr-hero{grid-template-columns:minmax(0,1fr)}.gains{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.gains{grid-template-columns:1fr}.tbl .hide{display:none}.db{padding:16px}}
+@media (prefers-reduced-motion:reduce){.sms p,.tbl tr.new td{animation:none}}
+</style>
+<script src="scrib.js?v=1"></script>
+</head>
+<body data-mood="cin">
+<header class="top solid">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="wm" aria-hidden="true">Sp<span class="fi">ı<svg class="fi-sp" viewBox="0 -14 24 38" aria-hidden="true"><path d="M12 -14V7" stroke="currentColor" stroke-width=".5" opacity=".5"/><path d="M9.6 11.6 6 8.4 4.6 4.2M9.2 13.2 4.4 12.4 1.8 9.4M9.2 15 4.8 17.2 3 21M9.8 16.8 7.4 20.4 7.2 23.4M14.4 11.6 18 8.4 19.4 4.2M14.8 13.2 19.6 12.4 22.2 9.4M14.8 15 19.2 17.2 21 21M14.2 16.8 16.6 20.4 16.8 23.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="12" cy="15" rx="3.3" ry="4.2" fill="currentColor"/><circle cx="12" cy="9.2" r="2.3" fill="currentColor"/></svg></span>derweb<svg class="f-web" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L22.16 16.21M12 12L16.21 22.16M12 12L7.79 22.16M12 12L1.84 16.21M12 12L1.84 7.79M12 12L7.79 1.84M12 12L16.21 1.84M12 12L22.16 7.79M15.33 13.38 13.38 15.33 10.62 15.33 8.67 13.38 8.67 10.62 10.62 8.67 13.38 8.67 15.33 10.62ZM18.65 14.76 14.76 18.65 9.24 18.65 5.35 14.76 5.35 9.24 9.24 5.35 14.76 5.35 18.65 9.24ZM21.98 16.13 16.13 21.98 7.87 21.98 2.02 16.13 2.02 7.87 7.87 2.02 16.13 2.02 21.98 7.87Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span class="vh">Spiderweb </span><span class="lg-d">Design</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html#work">Work</a><a href="styles.html">Styles</a><a href="index.html#pricing">Pricing</a></nav>
+    <div class="top-r"><a class="btn solid" href="index.html#quote">Free quote <span class="arr">↗</span></a></div>
+  </div>
+</header>
+<main class="sub">
+  <div class="wrap"><a class="back" href="index.html">← Back to home</a></div>
+<section class="sec" id="crm">
+  <div class="wrap">
+    <div class="cr-hero">
+      <div><p class="eyebrow">Restaurant growth system</p><h1 class="h2">Turn every table<br>into a regular.</h1></div>
+      <div><p class="lede">Guests scan a QR on the table for a free appetizer and join your list. On slow days you text them an offer, and empty seats fill up. No waiting on the Instagram algorithm.</p><p class="cr-price">S$350/month · try the live demo below</p></div>
+    </div>
+
+    <div class="cr">
+      <div>
+        <p class="cr-lab">01 · The guest's phone</p>
+        <div class="ph"><div class="ph-in" id="ph"></div></div>
+      </div>
+      <div>
+        <p class="cr-lab">02 · Your CRM dashboard</p>
+        <div class="db">
+          <div class="db-top"><b>Kampong Kitchen · Guests</b><small id="clock">Mon, 3:58pm</small></div>
+          <div class="kpi">
+            <div><small>Contacts</small><strong id="kC">0</strong></div>
+            <div><small>Joined today</small><strong id="kT" class="up">0</strong></div>
+            <div><small>Birthdays this month</small><strong id="kB">0</strong></div>
+            <div><small>Revenue from texts</small><strong id="kR">S$0</strong></div>
+          </div>
+          <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Guest</th><th>Mobile</th><th class="hide">Joined</th><th class="hide">Visits</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table></div>
+          <div class="camp">
+            <div>
+              <p class="cr-lab">03 · Text blast</p>
+              <div class="cchips" id="chips" role="group" aria-label="Campaign"></div>
+              <div class="msg" id="msg"></div>
+              <button class="btn solid" type="button" id="send"><span>Send to <span id="aud">0</span> guests</span></button>
+              <div class="bar"><i id="bar"></i></div>
+              <small class="cr-lab" id="sent">Not sent yet</small>
+            </div>
+            <div>
+              <p class="cr-lab">04 · Your dining room, live</p>
+              <div class="fl-top"><span>Seats filled</span><b id="seats">4 / 24</b></div>
+              <div class="floor" id="floor" aria-label="Dining room seats"></div>
+            </div>
+          </div>
+        </div>
+        <p class="fine">Demo with sample guests. Real numbers depend on your list, offer and timing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">What it improves</p><h2 class="h2">Six things,<br>one system.</h2></div></div>
+    <div class="gains">
+      <div><h3>Regulars</h3><p>First-timers get a reason to come back, with offers sent straight to their phone.</p></div>
+      <div><h3>Revenue</h3><p>Slow afternoons get a buy-one-get-one or set-lunch blast instead of empty tables.</p></div>
+      <div><h3>Reviews</h3><p>Happy guests get a polite ask for a Google review after their visit.</p></div>
+      <div><h3>Guest experience</h3><p>Birthday treats and thank-you messages make guests feel remembered.</p></div>
+      <div><h3>Your own data</h3><p>Names, birthdays and visits are yours, not locked inside a delivery app.</p></div>
+      <div><h3>Loyalty</h3><p>Every visit counts toward a reward, tracked for you automatically.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="offer">
+      <div><p class="eyebrow">The plan</p><p class="amt">S$350 <span>/ month</span></p><p class="lede">Everything set up and run for you. Cancel any time.</p>
+        <div class="hero-cta" style="margin-top:22px"><a class="btn solid" href="index.html#quote">Get a free demo <span class="arr">↗</span></a></div></div>
+      <ul>
+        <li>QR table cards designed for your restaurant</li>
+        <li>Sign-up page with your free appetizer offer</li>
+        <li>Guest CRM dashboard on your phone</li>
+        <li>Instant SMS and email to claim the offer</li>
+        <li>Text and email campaigns: slow days, birthdays, holidays, events</li>
+        <li>Monthly report: new guests, visits, revenue from texts</li>
+      </ul>
+    </div>
+    <p class="fine">Text-message sending fees are passed on at cost. Guests only join with their consent, and every message includes "Reply STOP to opt out", in line with Singapore's PDPA.</p>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><div class="foot-row"><span>© 2026 Spiderweb Design · independent web design · Singapore</span><span><a href="index.html">Home</a> · <a href="automation.html">Automation</a> · <a href="privacy.html">Privacy</a> · <a href="https://wa.me/6587311188">WhatsApp</a></span></div></div></footer>
+<script src="crm.js?v=1"></script>
+</body>
+</html>
