@@ -821,3 +821,5 @@ p.lib-cta a{text-decoration:underline;text-underline-offset:4px}
 .hero-img img.hi-full{left:0;width:100%;-webkit-mask-image:none;mask-image:none;object-position:50% 60%}
 @media(max-width:760px){.hero-veil{background:linear-gradient(180deg,rgb(var(--bg)/.9) 0%,rgb(var(--bg)/.82) 62%,rgb(var(--bg)/.2) 100%)}}
 .hero-img img[src*="hero-cafe"]{object-position:50% 32%}
+.moods button{width:auto;height:auto;display:flex;align-items:center;gap:6px;padding:6px 10px 6px 8px;border-radius:99px;font-size:13px;font-weight:600}
+@media(max-width:1180px){.moods button span{display:none}.moods button{width:26px;height:26px;padding:0;justify-content:center}}
