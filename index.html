@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero-cinematic.webp">
-<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="style.css?v=55">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Spiderweb Design","description":"Independent web design and development studio in Singapore. Builds websites, web applications, online ordering with PayNow, booking systems, owner dashboards, AI chatbots and automation for small businesses, plus portfolio sites for freelancers.","areaServed":{"@type":"Country","name":"Singapore"},"telephone":"+6587311188","email":"haha24008a@gmail.com","priceRange":"S$$","url":"https://www.spiderwebdesignsg.com/","logo":"https://www.spiderwebdesignsg.com/assets/favicon.svg","knowsAbout":["Web design","Web development","Web application development","Software development","E-commerce","Booking systems","AI chatbots","Business automation"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Website design and development"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web application development"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Online ordering and PayNow"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Booking systems"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Owner dashboards"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI chatbots"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Business automation"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Portfolio websites"}}]}}</script>
 <script src="scrib.js?v=1"></script>
 <link rel="canonical" href="https://www.spiderwebdesignsg.com/">
@@ -145,6 +145,18 @@
     <div class="hf rv">
       <ol class="au-steps" aria-label="Automation steps"></ol>
       <div class="au-phone" aria-live="polite"><div class="au-top"><i></i><b class="au-who"></b><small>WhatsApp</small></div><div class="au-msgs"></div></div>
+    </div>
+    <div class="od-head-s rv"><h3 class="h3">And this is what you see.</h3><p class="lede">Your owner dashboard, on your phone or laptop. Try it: move an order along, seat a table, send a deal.</p></div>
+    <div class="od rv" id="od">
+      <div class="od-top"><b>Kampong Kitchen</b><small>Owner dashboard · Fri, 7:12pm · sample data</small></div>
+      <div class="od-kpi"><div><small>Revenue today</small><strong id="odRev">S$0</strong></div><div><small>Open orders</small><strong id="odOpen">0</strong></div><div><small>Tables seated</small><strong id="odSeat">0</strong></div><div><small>Guests on your list</small><strong>312</strong></div></div>
+      <div class="od-tabs" role="tablist" aria-label="Dashboard">
+        <button type="button" role="tab" data-t="orders" aria-selected="true">Orders</button>
+        <button type="button" role="tab" data-t="tables" aria-selected="false">Reservations</button>
+        <button type="button" role="tab" data-t="message" aria-selected="false">Mass message</button>
+        <button type="button" role="tab" data-t="features" aria-selected="false">Features</button>
+      </div>
+      <div class="od-panel" id="odP" role="tabpanel"></div>
     </div>
     <p class="lib-cta rv"><a class="ul" href="crm.html">Restaurants: try the guest CRM demo →</a> <a class="ul" href="automation.html">See all automation plans →</a></p>
   </div>
@@ -278,7 +290,7 @@
 <script src="library-data.js?v=7"></script>
 <script src="main.js?v=46"></script>
 <script src="buttons.js?v=4"></script>
-<script src="auto.js?v=1"></script>
+<script src="auto.js?v=1"></script><script src="dash.js?v=1"></script>
 <script src="spider.js?v=7" defer></script>
 </body>
 </html>
