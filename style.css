@@ -820,3 +820,4 @@ p.lib-cta a{text-decoration:underline;text-underline-offset:4px}
 .hero-veil{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(90deg,rgb(var(--bg)/.94) 0%,rgb(var(--bg)/.78) 38%,rgb(var(--bg)/.1) 70%)}
 .hero-img img.hi-full{left:0;width:100%;-webkit-mask-image:none;mask-image:none;object-position:50% 60%}
 @media(max-width:760px){.hero-veil{background:linear-gradient(180deg,rgb(var(--bg)/.9) 0%,rgb(var(--bg)/.82) 62%,rgb(var(--bg)/.2) 100%)}}
+.hero-img img[src*="hero-cafe"]{object-position:50% 32%}
