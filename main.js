@@ -40,7 +40,7 @@ const FRAME_D = [[0,0,0,0,0,0],[12,5,10,53,4,4],[12,6,9,57,300,26]];
 const FRAME_M = [[0,0,0,0,0,0],[66,6,9,6,4,4],[64,12,9,12,160,20]];
 const root = document.documentElement.style, body = document.body;
 const imgs = $$('#heroImg img'), heads = $$('#hl > *'), steps = $$('#steps span');
-const shade = $('#shade'), heroImg = $('#heroImg'), hero = $('#hero');
+const shade = $('#shade'), heroImg = $('#heroImg'), hero = $('#hero'); const cta = $('.hero-cta');
 const meta = $('meta[name=theme-color]');
 let shownMood = -1, picked = null;
 
@@ -64,6 +64,7 @@ function setHero(p) {
   shade.style.opacity = clamp(1 - p * 1.4, 0, 1);
   const F = innerWidth < 760 ? FRAME_M : FRAME_D, i = Math.min(1, Math.floor(p)), t = p - i;
   const f = F[i].map((v, j) => lerp(v, F[i + 1][j], t));
+  if (F === FRAME_M && i + t > 0) { const ctaTop = (cta.getBoundingClientRect().bottom - heroImg.getBoundingClientRect().top) / heroImg.offsetHeight * 100 + 3; f[0] = Math.max(f[0], lerp(f[0], ctaTop, Math.min(1, i + t))); } // phones: image starts below the button, whatever the text height
   heroImg.style.clipPath = `inset(${f[0]}% ${f[1]}% ${f[2]}% ${f[3]}% round ${f[4]}px ${f[4]}px ${f[5]}px ${f[5]}px)`;
 }
 // hold each mood for a beat, blend in between
