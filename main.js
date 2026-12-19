@@ -36,11 +36,11 @@ const MOODS = [
   { k: 'coz', bg: [230,237,223], fg: [36,65,47], mute: [84,104,90], acc: [176,83,47], onAcc: [255,255,255], card: [217,227,208], font: 'var(--f-coz)', rad: 6, rb: 99, logo: '<span class="wm" aria-hidden="true">Sp<span class="fi">ı<svg class="fi-sp" viewBox="0 -14 24 38" aria-hidden="true"><path d="M12 -14V7" stroke="currentColor" stroke-width=".5" opacity=".5"/><path d="M9.6 11.6 6 8.4 4.6 4.2M9.2 13.2 4.4 12.4 1.8 9.4M9.2 15 4.8 17.2 3 21M9.8 16.8 7.4 20.4 7.2 23.4M14.4 11.6 18 8.4 19.4 4.2M14.8 13.2 19.6 12.4 22.2 9.4M14.8 15 19.2 17.2 21 21M14.2 16.8 16.6 20.4 16.8 23.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="12" cy="15" rx="3.3" ry="4.2" fill="currentColor"/><circle cx="12" cy="9.2" r="2.3" fill="currentColor"/></svg></span>derweb<svg class="f-web" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L22.16 16.21M12 12L16.21 22.16M12 12L7.79 22.16M12 12L1.84 16.21M12 12L1.84 7.79M12 12L7.79 1.84M12 12L16.21 1.84M12 12L22.16 7.79M15.33 13.38 13.38 15.33 10.62 15.33 8.67 13.38 8.67 10.62 10.62 8.67 13.38 8.67 15.33 10.62ZM18.65 14.76 14.76 18.65 9.24 18.65 5.35 14.76 5.35 9.24 9.24 5.35 14.76 5.35 18.65 9.24ZM21.98 16.13 16.13 21.98 7.87 21.98 2.02 16.13 2.02 7.87 7.87 2.02 16.13 2.02 21.98 7.87Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span class="vh">Spiderweb </span><span class="lg-d">Design</span>', eyebrow: 'Web design with a human side', theme: '#fbf3e8' }
 ];
 // image frame per mood: inset top,right,bottom,left (%) + radius top/bottom (px)
-const FRAME_D = [[0,0,0,0,0,0],[12,5,10,53,4,4],[12,6,9,57,300,26]];
-const FRAME_M = [[0,0,0,0,0,0],[66,6,9,6,4,4],[64,12,9,12,160,20]];
+const FRAME_D = [[0,0,0,0,0,0],[0,0,0,0,0,0],[12,6,9,57,300,26]];
+const FRAME_M = [[0,0,0,0,0,0],[0,0,0,0,0,0],[64,12,9,12,160,20]];
 const root = document.documentElement.style, body = document.body;
 const imgs = $$('#heroImg img'), heads = $$('#hl > *'), steps = $$('#steps span');
-const shade = $('#shade'), heroImg = $('#heroImg'), hero = $('#hero'); const cta = $('.hero-cta');
+const shade = $('#shade'), heroImg = $('#heroImg'), hero = $('#hero'); const cta = $('.hero-cta'), veil = $('#veil');
 const meta = $('meta[name=theme-color]');
 let shownMood = -1, picked = null;
 
@@ -62,9 +62,10 @@ function setHero(p) {
   imgs.forEach((im, j) => im.style.opacity = clamp(1 - Math.abs(p - j), 0, 1));
   heads.forEach((h, j) => { const o = clamp(1 - Math.abs(p - j) * 1.6, 0, 1); h.style.opacity = o; h.style.transform = `translateY(${(p - j) * -18}px)`; h.style.visibility = o ? 'visible' : 'hidden'; });
   shade.style.opacity = clamp(1 - p * 1.4, 0, 1);
+  veil.style.opacity = clamp(1 - Math.abs(p - 1) * 1.6, 0, 1); // editorial mood: full-screen photo, light veil keeps the dark text readable
   const F = innerWidth < 760 ? FRAME_M : FRAME_D, i = Math.min(1, Math.floor(p)), t = p - i;
   const f = F[i].map((v, j) => lerp(v, F[i + 1][j], t));
-  if (F === FRAME_M && i + t > 0) { const ctaTop = (cta.getBoundingClientRect().bottom - heroImg.getBoundingClientRect().top) / heroImg.offsetHeight * 100 + 3; f[0] = Math.max(f[0], lerp(f[0], ctaTop, Math.min(1, i + t))); } // phones: image starts below the button, whatever the text height
+  if (F === FRAME_M && i === 1) { const ctaTop = (cta.getBoundingClientRect().bottom - heroImg.getBoundingClientRect().top) / heroImg.offsetHeight * 100 + 3; f[0] = Math.max(f[0], ctaTop * t); } // phones: image starts below the button, whatever the text height
   heroImg.style.clipPath = `inset(${f[0]}% ${f[1]}% ${f[2]}% ${f[3]}% round ${f[4]}px ${f[4]}px ${f[5]}px ${f[5]}px)`;
 }
 // hold each mood for a beat, blend in between
